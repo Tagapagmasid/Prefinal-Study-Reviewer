@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#243b82">
-  <title>Prefinal Study Reviewer</title>
+  <title>Study Reviewer</title>
   <style>
     :root {
       color-scheme: light;
@@ -122,7 +122,7 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#home" data-action="home">Prefinal Study Reviewer</a>
+      <a class="brand" href="#home" data-action="home">Study Reviewer</a>
       <nav id="nav-controls" class="nav-controls" aria-label="Page navigation" hidden>
         <button class="button" type="button" data-action="back">Back</button>
         <button class="button" type="button" data-action="home">Home</button>
@@ -132,13 +132,32 @@
   <div id="app-error" class="error-banner" role="alert" aria-live="assertive"></div>
   <main id="app">
     <section class="screen" id="screen-dashboard" aria-labelledby="dashboard-title">
-      <p class="eyebrow">3rd Year · 1st Semester · Prefinal</p>
-      <h1 class="page-heading" id="dashboard-title">Choose a subject</h1>
-      <p class="lead">Open a subject to review its handout terms or practice its available prefinal reviewer.</p>
+      <p class="eyebrow">3rd Year · 1st Semester</p>
+      <h1 class="page-heading" id="dashboard-title">Choose an exam period</h1>
+      <p class="lead">Select Prefinal or Finals to open its subjects, handouts, and reviewer.</p>
+      <div class="mode-grid">
+        <button class="mode-card" type="button" data-action="select-root-period" data-period="prefinal">
+          <span class="mode-title">Prefinal</span>
+          <span class="small-label">Quantitative Methods, IAS, SE1, AppDev, Automata, AI, and Intermediate Mobile Programming.</span>
+        </button>
+        <button class="mode-card" type="button" data-action="select-root-period" data-period="finals">
+          <span class="mode-title">Finals</span>
+          <span class="small-label">Information Assurance and Security · Handouts 07–08 and Finals test.</span>
+        </button>
+      </div>
+    </section>
+    <section class="screen" id="screen-subject-dashboard" aria-labelledby="subject-dashboard-title" hidden>
+      <p class="eyebrow" id="subject-dashboard-eyebrow">Subjects</p>
+      <h1 class="page-heading" id="subject-dashboard-title"></h1>
+      <p class="lead" id="subject-dashboard-lead"></p>
+      <div class="content-toolbar">
+        <span class="small-label">Choose a subject to open its handouts or reviewer.</span>
+        <button class="button" type="button" data-action="change-period">Change period</button>
+      </div>
       <div id="subject-grid" class="subject-grid"></div>
     </section>
     <section class="screen" id="screen-subject" aria-labelledby="subject-title" hidden>
-      <p class="eyebrow">Prefinal subject</p>
+      <p class="eyebrow" id="subject-period-label">Subject</p>
       <h1 class="page-heading" id="subject-title"></h1>
       <p class="lead" id="subject-description"></p>
       <div class="mode-grid">
@@ -205,7 +224,7 @@
       <div id="final-score"></div>
     </section>
   </main>
-  <footer class="site-footer">Offline-ready single HTML · Prefinal study material</footer>
+  <footer class="site-footer">Offline-ready single HTML · Study material by available period</footer>
   <script>
     "use strict";
 
@@ -630,10 +649,153 @@
       mobile: [{"n":1,"q":"What does navigation mean in the handout?","o":["Opening a side menu with Flyout navigation","Moving between pages through the UI and user actions","A MenuItem triggers an action instead of displaying a page","Tab navigation displays a touchable strip at the top or bottom"],"key":"B","explanation":"Navigation covers transitions between pages, including the UI and user actions. (Handout 05, p. 1)"},{"n":2,"q":"A user taps the hamburger icon to open a side menu. Which navigation style is being used?","o":["Tab navigation with a permanent strip of touchable controls","The page displayed by ShellContent when a FlyoutItem is tapped","A MenuItem action that does not display a page","Flyout navigation"],"key":"D","explanation":"Flyout navigation opens a side menu, commonly through the hamburger icon. (Handout 05, p. 1)"},{"n":3,"q":"Which list names the parts of a flyout described in the handout?","o":["Header, FlyoutItems, MenuItems, Footer","Shell, TabBar, Tab, ShellContent","Connectivity, NetworkAccess, ConnectivityChanged, e.IsConnected","HttpClient, StringContent, PostAsync, GetStringAsync"],"key":"A","explanation":"The handout lists Header, FlyoutItems, MenuItems, and Footer. (Handout 05, p. 1)"},{"n":4,"q":"Which .NET MAUI Shell element implements flyout navigation?","o":["ShellContent","TabBar","FlyoutItem","MenuItem"],"key":"C","explanation":"A FlyoutItem implements flyout navigation in Shell. (Handout 05, p. 1)"},{"n":5,"q":"What does ShellContent specify for a FlyoutItem?","o":["The action that runs without displaying a page","The page displayed when that item is tapped","The optional content at the bottom of the flyout","The order of items in the flyout"],"key":"B","explanation":"ShellContent specifies the page displayed after a FlyoutItem is tapped. (Handout 05, p. 1)"},{"n":6,"q":"According to the handout, where are FlyoutItem objects hosted, and can a Shell use more than one?","o":["They are hosted on the main Shell page, and multiple items may be used.","ShellContent specifies the page displayed when a FlyoutItem is tapped.","A MenuItem triggers an action instead of displaying a page.","TabBar contains Tab objects, and Tab contains ShellContent."],"key":"A","explanation":"The handout says FlyoutItem is hosted on the main Shell page and multiple items are allowed. (Handout 05, p. 1)"},{"n":7,"q":"In the described Shell structure, FlyoutItem objects are children of which object?","o":["Tab","ShellContent","MenuItem","The subclassed Shell object"],"key":"D","explanation":"The handout describes FlyoutItem objects as children of the subclassed Shell object. (Handout 05, p. 2)"},{"n":8,"q":"Which option shows the full Shell-to-page hierarchy for tab navigation?","o":["Shell contains a TabBar.","TabBar contains Tab objects.","Shell may contain FlyoutItem or TabBar; TabBar contains Tab; Tab contains ShellContent.","Tab contains ShellContent."],"key":"C","explanation":"This matches the hierarchy shown for Shell, TabBar, Tab, and ShellContent. (Handout 05, pp. 2, 4)"},{"n":9,"q":"In the Cats/Dogs example, which page is displayed by default before the second flyout item is tapped?","o":["DogsPage","CatsPage","ShellContent","TabBar"],"key":"B","explanation":"The handout’s example shows CatsPage by default; tapping the second item displays DogsPage. (Handout 05, p. 2)"},{"n":10,"q":"What does a MenuItem do in a flyout?","o":["Triggers an action instead of displaying a page","ShellContent specifies the page displayed after a FlyoutItem is tapped.","TabBar displays tabs and switches the displayed content when a tab is selected.","Shell.FlyoutHeader sets optional content at the top of a flyout."],"key":"A","explanation":"A MenuItem triggers an action rather than displaying a page. (Handout 05, p. 2)"},{"n":11,"q":"What determines a menu item’s placement relative to FlyoutItem objects?","o":["A MenuItem triggers an action instead of displaying a page.","Shell.FlyoutHeader sets optional content at the top of a flyout.","The declaration order","Shell.FlyoutFooter sets optional content at the bottom of a flyout."],"key":"C","explanation":"The handout says placement follows declaration order relative to FlyoutItem objects. (Handout 05, p. 2)"},{"n":12,"q":"Which property sets optional content at the top of a flyout?","o":["Shell.FlyoutFooter","ShellContent.Title","TabBar","Shell.FlyoutHeader"],"key":"D","explanation":"Shell.FlyoutHeader sets optional content at the flyout’s top. (Handout 05, p. 3)"},{"n":13,"q":"Which property sets optional content at the bottom of a flyout?","o":["Shell.FlyoutHeader","Shell.FlyoutFooter","ShellContent.Icon","MenuItem"],"key":"B","explanation":"Shell.FlyoutFooter sets optional content at the flyout’s bottom. (Handout 05, p. 3)"},{"n":14,"q":"Which description matches tab navigation?","o":["A strip remains at the top or bottom and provides touchable controls.","A side menu opens when the hamburger icon is tapped.","A menu item runs an action without displaying a page.","A footer is displayed at the bottom of the flyout."],"key":"A","explanation":"The handout describes tab navigation as a persistent top or bottom strip with touchable controls. (Handout 05, p. 3)"},{"n":15,"q":"When is tab navigation useful according to the handout?","o":["When every selection must trigger an action instead of opening a page","When a flyout needs an optional footer","When an app has several frequently used sections and users need to switch quickly","When the app needs to check network access"],"key":"C","explanation":"The handout recommends tabs for frequently used sections that need quick switching. (Handout 05, p. 3)"},{"n":16,"q":"What does a TabBar do?","o":["Sets the optional header of a flyout","Displays tabs and switches displayed content when a tab is selected","Checks whether a network is connected","Triggers actions instead of displaying pages"],"key":"B","explanation":"A TabBar displays tabs and changes the content when one is selected. (Handout 05, p. 4)"},{"n":17,"q":"Which option shows the full parent-child chain from Shell to tab page content?","o":["Tab → Shell → TabBar → ShellContent","ShellContent → Tab → Shell → TabBar","TabBar → ShellContent → Tab → Shell","Shell → TabBar → Tab → ShellContent"],"key":"D","explanation":"The handout makes TabBar a Shell child, Tab a TabBar child, and ShellContent the page content for a tab. (Handout 05, p. 4)"},{"n":18,"q":"Which properties can each ShellContent set for a tab in a flyout with tabs?","o":["Title and Icon","NetworkAccess and ConnectivityChanged","Header and Footer","Base URI and Media Type"],"key":"A","explanation":"The handout says each ShellContent can set the tab’s Title and Icon. (Handout 05, p. 4)"},{"n":19,"q":"In an app that combines flyout and tab navigation, what type of page can a FlyoutItem open?","o":["ShellContent specifies which page is displayed when a FlyoutItem is tapped.","A MenuItem triggers an action instead of displaying a page.","A page containing one or more tabs","Shell.FlyoutFooter sets optional content at the bottom of a flyout."],"key":"C","explanation":"The handout describes a FlyoutItem opening a page that contains one or more tabs. (Handout 05, p. 4)"},{"n":20,"q":"What is required when using platform-specific connectivity APIs?","o":["The cross-platform Connectivity class provides NetworkAccess and ConnectivityChanged.","Code for each supported platform","NetworkAccess.None checks whether there is no network access.","e.IsConnected is a Boolean value available to the connectivity-change handler."],"key":"B","explanation":"The handout says platform-specific connectivity checks require code for each supported platform. (Handout 06, p. 1)"},{"n":21,"q":"Which cross-platform class provides NetworkAccess and ConnectivityChanged?","o":["HttpClient","ShellContent","TabBar","Connectivity"],"key":"D","explanation":"The cross-platform Connectivity class provides those two members. (Handout 06, p. 1)"},{"n":22,"q":"Which expression checks whether there is no network access?","o":["Connectivity.NetworkAccess == NetworkAccess.None","Connectivity provides NetworkAccess and ConnectivityChanged.","The event handler can read e.IsConnected as a Boolean.","Platform-specific connectivity APIs require code for each supported platform."],"key":"A","explanation":"The handout gives Connectivity.NetworkAccess == NetworkAccess.None for this check. (Handout 06, p. 1)"},{"n":23,"q":"A handler responds to a connectivity change. Which item does the handout identify as a Boolean value available to the handler?","o":["Connectivity.NetworkAccess","ConnectivityChanged","e.IsConnected","HttpClient"],"key":"C","explanation":"The handler can read e.IsConnected as a Boolean. (Handout 06, p. 1)"},{"n":24,"q":"Which statement describes REST in the handout?","o":["A Shell hierarchy that contains TabBar and ShellContent","An architectural style whose requests use HTTP verbs","A connectivity event with a Boolean property","HttpClient sends requests to and receives responses from a URI resource."],"key":"B","explanation":"REST is described as an architectural style, and its requests use HTTP verbs. (Handout 06, p. 1)"},{"n":25,"q":"Which HTTP method is used to create data on a web service?","o":["GET","PUT","DELETE","POST"],"key":"D","explanation":"The handout maps POST to creating data. (Handout 06, p. 1)"},{"n":26,"q":"Which HTTP method is used to retrieve data?","o":["GET","POST","DELETE","PUT"],"key":"A","explanation":"The handout maps GET to retrieving data. (Handout 06, p. 1)"},{"n":27,"q":"Which HTTP method is used to update data?","o":["DELETE","GET","PUT","POST"],"key":"C","explanation":"The handout maps PUT to updating data. (Handout 06, pp. 1–2)"},{"n":28,"q":"Which HTTP method is used to remove data?","o":["PUT","DELETE","POST","GET"],"key":"B","explanation":"The handout maps DELETE to removing data. (Handout 06, pp. 1–2)"},{"n":29,"q":"Which set of components does the handout use to define a RESTful API?","o":["A flyout has Header, FlyoutItems, MenuItems, and Footer.","Connectivity provides NetworkAccess and ConnectivityChanged.","HttpClient sends requests to and receives responses from a URI resource.","A base URI, HTTP methods, and a data media type"],"key":"D","explanation":"The handout identifies a base URI, HTTP methods, and a data media type. (Handout 06, p. 1)"},{"n":30,"q":"Which description of JSON matches the handout?","o":["It is text-based and compact, reducing bandwidth requirements.","Connectivity provides NetworkAccess and ConnectivityChanged.","REST requests use HTTP verbs.","HttpClient sends requests to and receives responses from a URI resource."],"key":"A","explanation":"The handout describes JSON as text-based and compact, which reduces bandwidth requirements. (Handout 06, p. 1)"},{"n":31,"q":"What does HttpClient do?","o":["Connectivity provides network access information and a connectivity-change event.","REST requests use HTTP verbs.","Sends requests to and receives responses from a URI resource","ShellContent specifies the page displayed when a FlyoutItem is tapped."],"key":"C","explanation":"The handout describes HttpClient as sending requests and receiving responses from a URI resource. (Handout 06, p. 1)"},{"n":32,"q":"Which features does Handout 06 list as exposed by the task-based HttpClient API?","o":["Connectivity provides NetworkAccess and ConnectivityChanged.","It has a task-based API and exposes headers, status codes, and message bodies.","JSON is text-based and compact, reducing bandwidth requirements.","Shell.FlyoutFooter sets optional content at the bottom of a flyout."],"key":"B","explanation":"The handout notes the task-based API and its headers, status codes, and message bodies. (Handout 06, p. 1)"},{"n":33,"q":"What does StringContent carry in the handout’s web-service example?","o":["e.IsConnected, a Boolean value in the connectivity-change handler","The task-based API and response details exposed by HttpClient","JSON, described as text-based and compact","Serialized JSON data with encoding and media type information"],"key":"D","explanation":"StringContent carries serialized JSON along with encoding and media-type information. (Handout 06, p. 2)"},{"n":34,"q":"Which HttpClient method shown in the handout is used to create data on a web service?","o":["PostAsync","GetStringAsync returns the requested resource as a string.","PutAsync updates data on a web service.","DeleteAsync removes data from a web service."],"key":"A","explanation":"The handout maps POST to creating data and shows PostAsync with a URI and content. (Handout 06, pp. 1–2)"},{"n":35,"q":"A client needs the requested resource as a string, such as JSON or XML. Which method does the handout identify?","o":["PutAsync","DeleteAsync","GetStringAsync","PostAsync"],"key":"C","explanation":"GetStringAsync takes a URI and returns the requested resource as a string. (Handout 06, p. 2)"}]
     };
 
+    const cyberFinalsHandouts = [
+      {
+        id: "cyber-final-network", title: "[7] Network Level Attacks And Countermeasures (Part 2) [Finals]", pages: "9 pages",
+        terms: [
+          { term: "Denial-of-Service (DoS) attack", page: "p. 1", sourceLabel: "Exact handout wording", sourceText: "An attack on a computer or network that reduces, restricts, or prevents access to system resources for legitimate users.", elaboration: "A DoS attack targets availability by preventing legitimate users from using a service." },
+          { term: "Distributed DoS (DDoS)", page: "pp. 1–2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A denial-of-service attack launched from multiple compromised systems against a target.", elaboration: "The distributed sources can create traffic volume that is harder to block at one point." },
+          { term: "SYN flood", page: "pp. 2–3", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The attacker sends many TCP SYN connection requests, often with spoofed source IP addresses, and leaves the handshakes incomplete. The server's connection resources are consumed by these half-open connections.", elaboration: "A SYN flood exhausts resources before normal TCP connections finish establishing." },
+          { term: "Phlashing (PDoS)", page: "p. 3", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A hardware-targeting denial-of-service technique that damages a device so severely that it must be replaced or reinstalled.", elaboration: "Unlike a temporary service outage, phlashing can cause irreversible hardware damage." },
+          { term: "DDoS reflection and amplification", page: "pp. 1–2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The attacker forges the victim's source address in requests sent to third-party servers; those servers send their replies to the victim, multiplying traffic directed at the target.", elaboration: "The victim receives responses it did not request, and the reflected traffic can be larger than the attacker's initial requests." },
+          { term: "SYN cookies", page: "p. 4", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Enable TCP SYN cookie protection to reduce the impact of SYN-flood attacks.", elaboration: "SYN cookies help a server avoid storing state for every incomplete connection request." },
+          { term: "DoS/DDoS countermeasures", page: "p. 4", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Keep software, protocols, and kernels updated; scan for anomalies; disable unused and insecure services; block reflection traffic; enable SYN cookies; deny external ICMP at the firewall; prevent spoofed source traffic at the ISP; secure remote administration; validate input; prevent attacker-controlled data from executing; avoid unsafe functions such as gets and strcpy; prevent return-address overwrites; and use strong wireless encryption.", elaboration: "The controls cover service exposure, spoofed or reflected traffic, incomplete TCP handshakes, and unsafe input handling." },
+          { term: "Session hijacking", page: "pp. 5–6", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "An attacker takes over or reuses a valid session between a client and a server to act as the authenticated user.", elaboration: "The attacker exploits the session's proof of authentication, which can bypass a fresh password login." },
+          { term: "Session token, ID, or key", page: "pp. 6, 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Session identifiers must be difficult to predict; use strings or long random numbers as session keys.", elaboration: "A long, unpredictable value makes it harder for an attacker to guess another user's active session." },
+          { term: "Session hijacking phases", page: "pp. 5–6", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The described attack flow includes tracking the session, desynchronizing the connection, and injecting packets into the session.", elaboration: "The attacker first observes a session, then disrupts or takes over the communication and sends traffic as the victim." },
+          { term: "Manual detection", page: "p. 7", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A manual method uses packet-sniffing tools and filters to inspect captured traffic for suspicious patterns such as repeated ARP updates.", elaboration: "An analyst reviews captured packets directly instead of relying solely on an automated alert." },
+          { term: "Session hijacking countermeasures", page: "p. 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Use HTTPS for authentication cookies; issue server-generated session IDs after login; use long random session keys; log users out and expire sessions with timeouts; encrypt data in transit; and keep session IDs out of URLs and query strings.", elaboration: "Protect the token in transit, make it unpredictable, rotate it after authentication, and limit how long it remains usable." },
+          { term: "Primary and secondary victims", page: "p. 1", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The service or system being attacked is the primary victim; compromised machines used to launch the attack are secondary victims.", elaboration: "The target loses availability while the infected intermediary machines generate attack traffic." },
+          { term: "DDoS zombies and command-and-control", page: "pp. 1–2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The attacker commands malware-infected zombie agents through a command-and-control (C&C) server; those agents send requests toward reflectors using the victim's spoofed IP address.", elaboration: "The reflectors send their replies to the victim, hiding the original source among many intermediaries." },
+          { term: "UDP flood", page: "p. 2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A high rate of spoofed UDP packets sent to random ports makes the server check for nonexistent applications and consumes bandwidth and network resources.", elaboration: "The resulting unreachable-port responses and traffic load can make legitimate applications unavailable." },
+          { term: "ICMP flood", page: "p. 2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Large volumes of ICMP echo requests, sent directly or through reflectors, saturate the victim's network connection.", elaboration: "A flood of echo requests and replies can prevent the system from responding to legitimate TCP/IP requests." },
+          { term: "Ping of Death", page: "p. 2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Malformed or oversized ping packets can crash, destabilize, or freeze a target; the handout gives 65,538 bytes as exceeding the 65,535-byte IP limit.", elaboration: "The key clue is an oversized packet whose reassembly can disrupt the receiving system." },
+          { term: "Smurf attack", page: "p. 2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The attacker spoofs the victim's source IP in ICMP echo requests sent to a broadcast network; responding hosts send traffic to the victim.", elaboration: "The broadcast responses amplify traffic directed at the spoofed victim address." },
+          { term: "Fragmentation attack", page: "p. 3", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Many fragmented TCP or UDP packets force the target and network inspection devices to spend resources reassembling and inspecting them.", elaboration: "Fragmentation can consume resources even when the packet rate is relatively small." },
+          { term: "Multi-vector DDoS", page: "p. 3", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The attacker combines or rapidly switches among volumetric, protocol, and application-layer attacks, using one vector at a time or several in parallel.", elaboration: "Changing attack types can divide defenders' attention and response capacity." },
+          { term: "Peer-to-peer DDoS", page: "p. 3", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The attacker exploits flaws in peer-to-peer networks to direct clients from file-sharing hubs to connect to the victim, without communicating with a botnet. The handout says to specify ports for peer-to-peer communication; it gives port 80 as an example to reduce the possibility of attacks on websites.", elaboration: "Many clients may converge on the same site. Port restrictions can reduce peer-to-peer traffic paths; the handout also notes that signatures can help identify this attack." },
+          { term: "Distributed reflection DoS (DRDoS)", page: "p. 4", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A spoofed attack uses intermediary zombies and secondary reflectors to send reflected traffic toward a target, exploiting the TCP three-way handshake.", elaboration: "Distinguish the attacker, zombie intermediaries, reflectors, and final target in the traffic path." },
+          { term: "Session tracking phase", page: "p. 5", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The attacker tracks a client-host connection, identifies a target, and captures TCP sequence and acknowledgment numbers used to construct packets.", elaboration: "This is the observation and information-gathering phase before the attacker disrupts or joins the session." },
+          { term: "Session desynchronization", page: "p. 6", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The attacker changes the server sequence number or acknowledgment number so the connection's sequence and acknowledgment state no longer matches.", elaboration: "The mismatch disrupts normal communication and can create an opening for packet injection." },
+          { term: "Session packet injection", page: "p. 6", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "After interrupting the connection, the attacker injects data or participates between the target and server while reading and forwarding traffic.", elaboration: "The attacker may act as a man in the middle while both endpoints believe they are communicating directly." },
+          { term: "Conditions that enable session hijacking", page: "p. 6", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Risk factors include no lockout for invalid session IDs, weak or short predictable IDs, insecure token handling, indefinite timeouts, and session cookies transmitted without adequate encryption.", elaboration: "These conditions make guessing, stealing, or reusing a valid session token easier." },
+          { term: "Active and passive session hijacking", page: "pp. 6–7", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A passive hijacker observes and records an ongoing session; an active hijacker takes over the session or participates in the communication.", elaboration: "Active attacks change or control the session, while passive attacks collect information for later use." },
+          { term: "Session hijacking symptoms", page: "p. 7", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The handout lists bursts of network activity that reduce system performance and busy servers receiving requests from both the client and hijacker.", elaboration: "These symptoms can signal that two parties are using the same session." },
+          { term: "Forced ARP entry detection", page: "p. 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A forced ARP entry replaces a compromised machine's MAC address in the server's ARP cache; the handout associates it with repeated ARP updates, differing MAC addresses, and ACK storms.", elaboration: "These network signs call for inspection and restricting traffic to the compromised machine." },
+          { term: "Automatic session hijacking detection", page: "p. 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "An IDS monitors incoming traffic and alerts on matching signatures; an IPS can block matching traffic.", elaboration: "The handout distinguishes detection and alerting from prevention that blocks traffic." },
+          { term: "Wireshark session-hijacking detection", page: "p. 9", sourceLabel: "Exact handout wording", sourceText: "Allows users to capture and interactively browse the traffic on a network.", elaboration: "The handout identifies Wireshark as a tool security professionals use to monitor and detect session-hijacking attempts." }
+        ],
+        details: [
+          { title: "SYN flood sequence", page: "pp. 2–3", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "1. Send a large volume of TCP SYN requests. 2. Use nonexistent or spoofed source addresses. 3. Leave the handshake incomplete. 4. Consume the target's connection resources.", elaboration: "The identifying clue is a large number of half-open TCP connections." },
+          { title: "DDoS reflection sequence", page: "pp. 1–2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "1. The attacker sends commands through a C&C server to zombie agents. 2. Zombies send requests to reflectors with the victim's spoofed IP. 3. Reflectors reply to that address. 4. Unsolicited replies flood the victim.", elaboration: "Track which systems originate requests and which systems reflect replies to understand why the victim receives the traffic." },
+          { title: "DoS/DDoS service and network defenses", page: "p. 4", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Update software, protocols, and kernels; scan for anomalous behavior; disable unused or insecure services; block inbound reflection-service traffic; enable TCP SYN cookies; prevent spoofed packets at the ISP; configure firewalls to deny external ICMP; and secure remote administration.", elaboration: "These measures reduce exposed resources, filter spoofed or reflected traffic, and protect against incomplete TCP handshakes." },
+          { title: "DoS/DDoS input and code defenses", page: "p. 4", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Perform thorough input validation, do not execute attacker-controlled data, avoid unnecessary functions such as gets and strcpy, and prevent return addresses from being overwritten.", elaboration: "These controls reduce opportunities for malformed input to trigger unsafe code behavior." },
+          { title: "Session hijacking phases", page: "pp. 5–6", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "1. Track the connection and capture sequence/acknowledgment numbers. 2. Desynchronize the connection by changing SEQ/ACK state. 3. Inject packets or participate between the client and server.", elaboration: "The phases progress from observing a target connection to disrupting and then using it." },
+          { title: "Manual and automatic session detection", page: "pp. 7–8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Manual detection captures packets with a sniffer and analyzes them with filters. Forced ARP review is relevant when there are repeated ARP updates, differing MAC addresses, or ACK storms. An IDS alerts on signatures and an IPS blocks matching traffic.", elaboration: "Combine packet-level inspection with alerts and blocking controls; busy servers and bursts of traffic are additional symptoms described in the handout." },
+          { title: "Session protection checklist", page: "p. 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Use SSH and HTTPS-protected authentication cookies; provide logout; generate a new server-side session ID after login; encrypt data in transit; use long random keys; expire sessions with timeouts; keep IDs out of URLs; update platforms; and configure anti-spoofing rules.", elaboration: "These controls protect the session token, reduce its lifetime and predictability, and help prevent interception or reuse." }
+        ]
+      },
+      {
+        id: "cyber-final-web", title: "[8] Web Applications Attacks And Countermeasures [Finals]", pages: "14 pages",
+        terms: [
+          { term: "Web server", page: "p. 1", sourceLabel: "Exact handout wording", sourceText: "A web server is a computer system that stores, processes, and delivers web pages to global clients via the Hypertext Transfer Protocol (HTTP).", elaboration: "It hosts website content and serves a requested page to a browser over HTTP." },
+          { term: "Web server HTTP request and response", page: "p. 1", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A browser sends an HTTP request for a resource. The web server retrieves the requested content from storage or an application server and returns an HTTP response; when it cannot find the content, it returns an error message.", elaboration: "The request moves from client to server, and the response carries either the requested resource or an error." },
+          { term: "Web application security", page: "pp. 1–2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Protect the web application, web server, its data, and connections from attacks that exploit software weaknesses, unsafe configuration, or untrusted input.", elaboration: "Security needs controls across the application, server configuration, and data storage." },
+          { term: "OWASP Top 10 (A1–A10)", page: "pp. 8–10", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The handout describes ten application risks: injection; broken authentication; sensitive data exposure; XML external entities; broken access control; security misconfiguration; cross-site scripting; insecure deserialization; vulnerable components; and insufficient logging and monitoring.", elaboration: "The cards below summarize each risk and its source-listed countermeasures individually." },
+          { term: "Injection", page: "p. 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Untrusted input is interpreted as part of a command or query, allowing an attacker to change what the application executes.", elaboration: "SQL injection is one injection attack: crafted input changes the meaning of a database query." },
+          { term: "SQL injection", page: "p. 10", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "An attacker supplies malicious SQL through application input so that the database executes an unintended query.", elaboration: "The risk is greatest when application input is combined with SQL as executable text." },
+          { term: "SQL injection types", page: "pp. 11–12", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The handout covers in-band SQL injection, including error-based and UNION-based techniques, as well as blind/inferential and out-of-band techniques.", elaboration: "These categories describe how an attacker sends input and observes or retrieves database results." },
+          { term: "Cross-Site Scripting (XSS)", page: "p. 9", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "An attacker causes a web application to deliver malicious script to a user's browser.", elaboration: "XSS targets people using the site by making the browser run untrusted script in the site's context." },
+          { term: "Broken authentication and session management", page: "p. 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Weak authentication or session handling can let an attacker assume another user's identity.", elaboration: "Strong authentication and protected session identifiers reduce account takeover risk." },
+          { term: "Security misconfiguration", page: "p. 9", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Insecure defaults, unnecessary features, or overly broad permissions can expose a server or application.", elaboration: "Review configurations, remove unused services, and limit access to what each component needs." },
+          { term: "Web server access controls", page: "pp. 6–7", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Apply restrictive access-control lists and avoid allowing remote registry administration.", elaboration: "Restricting administrative access reduces the number of paths an attacker can use to change server settings." },
+          { term: "Separate backend database server", page: "p. 7", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Install the backend database on a separate server from the web server.", elaboration: "Separating the database from the web-facing server limits the impact if the web tier is compromised." },
+          { term: "Input validation and bounds", page: "p. 12", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Validate input and enforce its permitted size and type before processing it.", elaboration: "Input limits help prevent malformed or oversized values from reaching vulnerable code." },
+          { term: "Parameterized queries", page: "p. 13", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Keep data separate from SQL command structure when constructing database queries, using prepared statements where available.", elaboration: "Prepared or parameterized queries prevent user-supplied values from being treated as SQL syntax." },
+          { term: "Document root", page: "p. 2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The document root stores the HTML files for a domain that the web server returns in response to requests.", elaboration: "A requested path is resolved beneath the site's document root." },
+          { term: "Server root", page: "p. 2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "The server root is the top-level directory for server configuration, error and log files, executable files, and server code.", elaboration: "The server root contains implementation and operating files, while the document root contains served site content." },
+          { term: "Virtual document tree", page: "p. 2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A virtual document tree lets the server use storage on another machine or disk when the original disk is full; the handout notes that it is case-sensitive and can provide object-level security.", elaboration: "The visible URL path can map to content stored outside the original document-root disk." },
+          { term: "Virtual hosting", page: "p. 2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Virtual hosting places multiple domains or websites on one server; the handout lists name-based, IP-based, and port-based hosting.", elaboration: "One server can respond for different sites using the configured host name, IP address, or port." },
+          { term: "Web proxy", page: "p. 2", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A proxy sits between the web client and server, passing client requests to the web server; the handout associates proxies with anonymity and avoiding IP blocking.", elaboration: "The proxy becomes an intermediary in the request path." },
+          { term: "DNS server hijacking", page: "p. 3", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "An attacker changes a DNS server's domain-to-IP mapping so that a legitimate URL directs the user to a rogue server and fake site.", elaboration: "The browser may show the expected domain while the altered DNS mapping sends it elsewhere." },
+          { term: "DNS amplification attack", page: "p. 3", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Compromised hosts send DNS queries using the victim's spoofed IP address; recursive DNS replies are returned to the victim and can create a DDoS.", elaboration: "The attack exploits DNS resolution and source-address spoofing to direct many responses at one victim." },
+          { term: "Directory traversal", page: "pp. 3–4", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A vulnerable application or poorly patched server may allow URL manipulation, such as ../ sequences, to reach restricted directories outside the web root.", elaboration: "The attacker attempts to move above the intended content directory and access restricted files or commands." },
+          { term: "Website defacement", page: "p. 4", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "An attacker makes unauthorized changes to a page or site, changing its appearance with injected text, images, pop-ups, or replacement content.", elaboration: "Visitors may see misleading content until the unauthorized changes are discovered and corrected." },
+          { term: "Web server misconfiguration", page: "p. 4", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Configuration weaknesses can expose the server to traversal, intrusion, or data theft; examples include verbose errors, default accounts, sample files, remote administration, unnecessary services, and default SSL certificates.", elaboration: "Remove insecure defaults and unused features, and configure the server deliberately." },
+          { term: "HTTP response splitting", page: "p. 4", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "An attacker injects newline or header data through unvalidated input so one request causes the server to produce split responses.", elaboration: "The handout connects this attack to input validation flaws and potentially malicious redirects." },
+          { term: "Web cache poisoning", page: "pp. 4–5", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "An attacker causes an intermediate web cache to store infected content so later users requesting that URL receive the poisoned content.", elaboration: "A crafted request can replace cached content until the cache is flushed." },
+          { term: "SSH brute-force attack", page: "p. 5", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Attackers scan SSH, commonly on TCP port 22, and try many credentials to gain unauthorized access to an encrypted tunnel.", elaboration: "Successful access can let an attacker use the tunnel for malware distribution or further exploitation." },
+          { term: "Web server password cracking", page: "p. 5", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Attackers exploit weak password choices to access SMTP or FTP servers, web shares, SSH tunnels, or web-form authentication; methods can include social engineering, spoofing, phishing, malware, wiretapping, and keystroke logging.", elaboration: "The handout frames password cracking as a way to prove a valid user identity and gain unauthorized access to server-connected services." },
+          { term: "Server-side request forgery (SSRF)", page: "p. 5", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Unsafe application request functions can let an attacker make a public web server send crafted requests to internal or backend servers.", elaboration: "A backend may trust the request because it comes from the web server on the same network." },
+          { term: "OWASP A1 — Injection", page: "p. 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Untrusted data sent to an interpreter as part of a command or query can cause unintended commands or unauthorized data access. The handout's countermeasures include input limits, custom errors, IDS/WAF monitoring, validation, escaping dangerous characters, safe libraries, specific LDAP filters, and limiting returned data.", elaboration: "SQL, command, and LDAP injection all involve hostile input changing how an interpreter or query is processed." },
+          { term: "OWASP A2 — Broken Authentication", page: "p. 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Incorrect authentication or session management can expose passwords, keys, or tokens and let attackers assume another identity. The handout recommends SSL for authenticated areas, hashing stored credentials, and not submitting session data as GET or POST data.", elaboration: "Authentication establishes identity; session controls preserve that identity safely after login." },
+          { term: "OWASP A3 — Sensitive Data Exposure", page: "p. 8", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Weak protection can expose financial, healthcare, or personally identifying data. The handout recommends avoiding weak cryptography, generating keys offline and storing them securely, and protecting encrypted data at rest.", elaboration: "Sensitive information needs protection while stored and while exchanged with a browser." },
+          { term: "OWASP A4 — XML External Entity (XXE)", page: "p. 9", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "A weakly configured XML processor may evaluate external entities, exposing files or enabling internal scans, code execution, or denial of service. The handout recommends avoiding external-entity input and securely configuring the parser and unmarshaller.", elaboration: "The risk comes from processing attacker-controlled XML with external entity resolution enabled." },
+          { term: "OWASP A5 — Broken Access Control", page: "p. 9", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Poorly enforced restrictions can let an authenticated user access unauthorized functions, data, files, or other users' accounts. Countermeasures include checks before redirecting to a resource, avoiding guessable IDs, and session timeouts.", elaboration: "Authentication says who the user is; access control determines what that user is allowed to do." },
+          { term: "OWASP A6 — Security Misconfiguration", page: "p. 9", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Insecure defaults, ad hoc settings, exposed errors, open storage, and missing updates can leave systems vulnerable. The handout recommends configuring controls, disabling unused services, changing or disabling defaults, scanning and patching, and redirecting non-SSL pages to SSL.", elaboration: "A secure configuration is maintained over time as software and dependencies change." },
+          { term: "OWASP A7 — Cross-Site Scripting (XSS)", page: "pp. 9–10", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Unvalidated or unescaped untrusted data can be rendered as script in a victim's browser, enabling session hijacking, defacement, or malicious redirects. Countermeasures include validating all parameters, design-time testing, a WAF, and encoding non-alphanumeric input as HTML entities.", elaboration: "XSS makes the user's browser execute content supplied through the vulnerable application." },
+          { term: "OWASP A8 — Insecure Deserialization", page: "p. 10", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Hostile serialized objects can lead to remote code execution or replay, tampering, spoofing, injection, and privilege elevation. The handout recommends validating trusted classes, enforcing trust boundaries, and re-architecting the application.", elaboration: "Deserialization turns stored or transmitted object data back into program objects, so untrusted objects need strict controls." },
+          { term: "OWASP A9 — Components with Known Vulnerabilities", page: "p. 10", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Libraries, frameworks, and modules run with application privileges, so exploiting a vulnerable component can cause data loss or server takeover. The handout recommends checking client/server component versions and dependencies, monitoring vulnerability sources, and applying patches.", elaboration: "Inventory and update dependencies because a flaw in a component can affect the application using it." },
+          { term: "OWASP A10 — Insufficient Logging and Monitoring", page: "p. 10", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Poor logging and monitoring can let attackers persist, move through systems, or alter and extract data. Countermeasures include defining covered critical assets, setting a minimum logging baseline, and recording user context so events can be traced.", elaboration: "Useful logs help responders identify the affected asset, user, and activity." }
+        ],
+        details: [
+          { title: "Web server protections", page: "pp. 6–7", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Use auditing, relocate sites and virtual directories away from system partitions, apply restrictive permissions and ACLs, disable unnecessary remote administration, and place the backend database on a separate server.", elaboration: "These measures reduce exposed services, limit privileges, and separate the web tier from stored data." },
+          { title: "Web application request flow", page: "p. 7", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "1. The browser sends a URL request to the web server. 2. The web server returns a static HTML page directly, or passes a server-side request to the web application server. 3. The application server reads or updates the database. 4. Results return from the application server to the web server and then to the browser.", elaboration: "For server-side pages, the path is browser → web server → application server → database, then back through the web server to the browser." },
+          { title: "DNS amplification request sequence", page: "p. 3", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "1. An attacker commands compromised bots to send DNS queries. 2. Bots spoof the victim's IP and send queries to the primary DNS server. 3. DNS resolution proceeds recursively. 4. The server sends the replies to the spoofed victim address, where many responses can create a DDoS.", elaboration: "The spoofed source address redirects DNS responses to the victim instead of the querying bots." },
+          { title: "Web server hardening: permissions and files", page: "pp. 6–7", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Apply restricted ACLs and block remote registry administration; secure the SAM, metabase, shares, and log files with appropriate NTFS permissions; remove unnecessary ISAPI filters, shares, and script mappings; relocate sites and virtual directories to non-system partitions; enable auditing; and store site files and scripts on a separate partition or drive.", elaboration: "The handout focuses on reducing exposed features and limiting access to system files, site content, shares, and logs." },
+          { title: "Web server hardening: deployment and access", page: "p. 7", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Use a dedicated web server; map URLs to internal servers cautiously; do not install IIS on a domain controller; track server-side sessions with timestamps and IP addresses; install a backend database on a separate server; use security tools and scanners; physically protect and fully harden the server before Internet exposure; restrict local logins to administrators; use a separate anonymous account per application; disable unused functionality; and screen/filter incoming requests.", elaboration: "These measures isolate services, limit account and feature exposure, and apply access controls before traffic reaches the application." },
+          { title: "SQL injection variants: in-band", page: "pp. 11–12", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "In-band attacks use the same channel to attack and retrieve results. The handout covers error-based injection, stored-procedure injection, illegal or logically incorrect queries, UNION queries, tautologies, end-of-line comments, in-line comments, and piggybacked or stacked queries.", elaboration: "These variants use error output, query composition, always-true conditions, comments, or appended statements to affect a database query." },
+          { title: "SQL injection variants: blind and out-of-band", page: "p. 12", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "In blind or inferential injection, the attacker uses true/false responses to infer database structure when error output is unavailable. Out-of-band injection uses another channel, such as database email or file operations, to perform the attack and obtain results.", elaboration: "Blind attacks infer information from application behavior; out-of-band attacks use a separate communication path." },
+          { title: "SQL injection defenses: input and query construction", page: "pp. 12–13", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Do not assume input size, type, or content; enforce bounds and accept expected values; reject binary data, escape sequences, and comment characters; validate in multiple layers; do not concatenate unvalidated user input or construct dynamic SQL from it; use stored procedures or prepared parameterized statements; keep untrusted data separate from commands; sanitize input and use interpreter-specific escaping when parameterized APIs are unavailable.", elaboration: "Validate values against expected rules and keep user data out of executable SQL syntax." },
+          { title: "SQL injection defenses: database privileges and monitoring", page: "pp. 12–13", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Use the most restrictive SQL account types and least privilege; avoid sensitive information in web configuration; monitor with network, host, and application intrusion detection; perform black-box injection tests, static code analysis, and manual penetration testing.", elaboration: "Limit the database account's impact and use testing and monitoring to find injection flaws." },
+          { title: "SQL injection defenses: deployment and data handling", page: "pp. 12–13", sourceLabel: "Handout summary (not a direct quotation)", sourceText: "Use a data-access abstraction layer; store user passwords using a secure hash such as SHA-256 rather than plaintext; remove tracing/debug messages before deployment; handle exceptions safely; validate untrusted data server-side; avoid quoted/delimited identifiers that complicate filtering; use regular expressions or stored procedures to detect harmful code.", elaboration: "The handout combines secure data handling, predictable error behavior, and server-side validation with query protections." }
+        ]
+      }
+    ];
+
+    const cyberFinalsExam = [
+      {n:1,q:"This element of information security refers to the assurance that the systems responsible for delivering, storing, and processing information are accessible when required by authorized users.",o:["Integrity","Availability","Authenticity","Confidentiality"],key:"B",explanation:"Availability means authorized users can access information and systems when needed. (Handout 01, p. 1)"},
+      {n:2,q:"This vulnerability behavior occurs when attackers encourage people to take immediate actions, tricking them into performing unintended tasks.",o:["Trust","Urgency","Scarcity","Intimidation"],key:"B",explanation:"Urgency pressures a target to act immediately, which can lead to unintended actions. (Handout 05, p. 3)"},
+      {n:3,q:"This is an attack on a computer or network that reduces, restricts, or prevents access to system resources for legitimate users.",o:["DoS Attack","PDoS Attack","DDoS Attack","DRDoS Attack"],key:"A",explanation:"This matches the handout's definition of a denial-of-service attack. (Handout 07, p. 1)"},
+      {n:4,q:"It is a vulnerability caused by a coding error that allows writing content beyond the buffer’s allocated size.",o:["Design Flaw","Open Service","Buffer Overflow","Application Flaw"],key:"C",explanation:"A buffer overflow writes beyond the memory reserved for a buffer. (Handout 03, p. 7)"},
+      {n:5,q:"This is a standalone malicious program that replicates and spreads across network connections without human intervention.",o:["Virus","Botnet","Rootkit","Computer Worm"],key:"D",explanation:"A worm replicates and spreads through network connections without requiring a user to spread each copy. (Handout 03, p. 3)"},
+      {n:6,q:"It is a phase of the cyber kill chain methodology wherein an adversary distributes USB drives containing a malicious payload to the employees of the target organization.",o:["Delivery","Installation","Exploitation","Weaponization"],key:"A",explanation:"Delivery is the phase in which the payload is transmitted to the target, including through removable media. (Handout 02, p. 2)"},
+      {n:7,q:"This element of information security refers to the trustworthiness of data or resources in the prevention of improper and unauthorized changes.",o:["Integrity","Availability","Authenticity","Confidentiality"],key:"A",explanation:"Integrity protects data and resources against improper or unauthorized changes. (Handout 01, p. 1)"},
+      {n:8,q:"It is an attack technique that purely targets hardware devices by exploiting their security flaws and causes irreversible damage to the system hardware, requiring the victim to replace the hardware.",o:["Phlashing","ARP Spoofing","MAC Flooding","DHCP Starvation"],key:"A",explanation:"Phlashing is the hardware-damaging attack described in the handout. (Handout 07, p. 3)"},
+      {n:9,q:"This malware tricks computer users into visiting malware-infected websites by telling the target user that their machine has been infected with malware.",o:["Worm","Trojan","Rootkit","Scareware"],key:"D",explanation:"Scareware uses fake infection warnings to trick users into visiting unsafe sites or downloading software. (Handout 05, p. 8)"},
+      {n:10,q:"This is the sniffing that captures and monitors the packets flowing in the network.",o:["Active Sniffing","Passive Sniffing","Packet Forwarding","Man-in-the-Middle"],key:"B",explanation:"Passive sniffing listens to and captures packets without sending packets into the network. (Handout 06, p. 2)"},
+      {n:11,q:"This social engineering technique tricks or compels users to click a hyperlink that redirects to fake web pages.",o:["Spimming","Hoax Letter","Eavesdropping","Pop-Up Windows"],key:"D",explanation:"The handout describes pop-up windows that lure users to fake pages through hyperlinks. (Handout 05, p. 7)"},
+      {n:12,q:"This social engineering attack occurs when attackers mainly target high-profile executives, such as the CEO, CFO, politicians, and celebrities, who have complete access to confidential and highly valuable information.",o:["Whaling","SMiShing","Pharming","Spear Phishing"],key:"A",explanation:"Whaling targets high-profile individuals with access to valuable information. (Handout 05, p. 7)"},
+      {n:13,q:"'non-malware' infects legitimate software, applications, and protocols existing in the system to perform malicious activities.",o:["Botnet","Spyware","Ransomware","Fileless Malware"],key:"D",issue:"The opening words are clipped at the left edge of the scan; only the visible fragment is transcribed.",explanation:"The visible fragment describes malicious activity using legitimate software, applications, and protocols rather than a conventional file. (Handout 03, p. 6)"},
+      {n:14,q:"It is a type of attack in which the attacker sends a large number of connection requests to the target server with fake source IP addresses, creating incomplete TCP connections that use up all network resources.",o:["MAC Flooding","DNS Poisoning","Packet Sniffing","SYN Flood Attack"],key:"D",explanation:"A SYN flood consumes resources with many incomplete TCP connection requests. (Handout 07, pp. 2–3)"},
+      {n:15,q:"This is also known as poisoning, where attackers flood a target computer’s ARP cache with forged entries.",o:["ARP Spoofing","MAC Flooding","DNS Poisoning","DHCP Starvation Attack"],key:"A",explanation:"ARP spoofing or poisoning uses forged ARP messages or cache entries. (Handout 06, pp. 3–4)"},
+      {n:16,q:"Abin, an attacker intending to access the critical assets and computing devices of an organization, impersonated Sally, a system administrator. Abin masquerades as Sally and gathers vital information from the computing devices of the target organization. Which of the following insider threats was demonstrated?",o:["Malicious Insider","Negligent Insider","Professional Insider","Compromised Insider"],key:"D",issue:"The scan does not say whether Sally’s account or device was compromised, so this item relies on the handout’s impersonation scenario.",explanation:"The compromised-insider category covers an outsider who compromises an insider with access and masquerades as a genuine insider. (Handout 05, p. 11)"},
+      {n:17,q:"Which of the following BEST describes the formula used to understand how attackers exploit systems, as noted in the motives and goals section?",o:["Attacks = Risk + Threat + Impact","Attacks = Tools + Access + Target","Attacks = Exploit + Payload + Vulnerability","Attacks = Motive (Goal) + Method + Vulnerability"],key:"D",explanation:"The handout frames attacks through the combination of motive or goal, method, and vulnerability. (Handout 01, p. 3)"},
+      {n:18,q:"Ross, a professional hacker, created a fake website and posted fake testimonials about a malicious anti-malware program that he developed. Upon reading the counterfeit testimonials, some of the lured customers downloaded and installed the anti-malware. Which of the following behaviors made customers vulnerable to the attack?",o:["Urgency","Familiarity","Social Proof","Intimidation"],key:"C",explanation:"Social proof is the tendency to trust or follow what other people appear to like or do. (Handout 05, p. 3)"},
+      {n:19,q:"Which of the following is considered a non-technical skill?",o:["A computer expert adept in technical domains","The knowledge of security areas and related issues","Commitment to an organization’s security policies","High technical knowledge of how to launch sophisticated attacks"],key:"C",explanation:"The handout identifies commitment to the organization's security policies as a nontechnical skill. (Handout 02, p. 14)"},
+      {n:20,q:"Mark, a professional hacker, targets his opponent’s website. He finds susceptible user inputs, injects malicious SQL code into the database, and tampers with critical information. Which type of attack did Mark perform?",o:["Active Attack","Insider Attack","Passive Attack","Close-in Attack"],key:"A",explanation:"Changing database information is an active attack because it modifies system data. This classification applies the handout's active-attack description to the scenario. (Handout 01, p. 4)"},
+      {n:21,q:"Which of the following countermeasures helps security teams defend against DoS and DDoS attacks on the network and system?",o:["Disable TCP SYN cookie protection","Enable unused and insecure services","Configure the firewall to allow external ICMP traffic access","Prevent the use of unnecessary functions such as gets and strcpy"],key:"D",explanation:"The handout recommends preventing unnecessary functions such as gets and strcpy; the other options weaken defenses or expose services. (Handout 07, p. 4)"},
+      {n:22,q:"Which of the following malware programs can replicate, execute, and spread across network connections independent of human intervention?",o:["Worms","Botnets","Trojans","Keyloggers"],key:"A",explanation:"Worms replicate and spread across networks without human intervention. (Handout 03, p. 3)"},
+      {n:23,q:"A company detects repeated brute-force login attempts on its web server. Which countermeasures would BEST help prevent this?",o:["Use default passwords","Enable account lockout","Increase password length","Rotate passwords monthly"],key:"B",explanation:"Account lockout limits repeated login attempts after failures. (Handout 04, p. 5)"},
+      {n:24,q:"David, a network administrator, was assigned to analyze the network for signatures of a session hijacking attack on an organization. David captured all network traffic using packet-sniffing tools and used various filters to find repeated ARP update packets. Which method did David employ to detect session hijacking attacks?",o:["Manual Method","Automatic Method","Intrusion Detection System","Intrusion Prevention System"],key:"A",explanation:"Capturing packets and manually filtering for suspicious patterns is the handout's manual detection method. (Handout 07, p. 7)"},
+      {n:25,q:"A system administrator with deep technical expertise identifies vulnerabilities in the network and secretly sells them to a hacker group. Which type of insider is involved?",o:["Malicious Insider","Negligent Insider","Professional Insider","Compromised Insider"],key:"C",explanation:"A professional insider uses technical expertise to find weaknesses and sells confidential information. (Handout 05, p. 11)"},
+      {n:26,q:"Which of the following practices makes web servers vulnerable to various online attacks?",o:["Enable a minimum level of auditing on the web server","Relocate sites and virtual directories to non-system partitions","Apply unrestricted ACLs and allow remote registry administration","Use server-side session ID tracking and match connections with timestamps"],key:"C",explanation:"The handout advises restrictive ACLs and limiting remote administration, so unrestricted ACLs and remote registry access create exposure. (Handout 08, pp. 6–7)"},
+      {n:27,q:"Clark, a professional hacker, targeted an organization’s network to steal credentials being shared during active sessions. He collected the physical address of legitimate users connected to a switch port. Then Clark spoofed his physical address with the physical address of a legitimate client and received all traffic destined for that client. Which attack did Clark perform?",o:["ARP Spoofing","DNS Poisoning","MAC Duplication","DHCP Starvation Attack"],key:"C",explanation:"MAC duplication spoofs a legitimate client's hardware address to receive traffic destined for that client. (Handout 06, p. 4)"},
+      {n:28,q:"Jack, a professional hacker, was recruited by an agency to steal sensitive data from a rival company. From a remote location, he discovered vulnerabilities in the target company’s network using a vulnerability scanner. He exploited them to intrude into the network and steal confidential data. Which threat source did Jack exploit?",o:["Internal Threat","Natural Threat","External Threat","Unintentional Threat"],key:"C",explanation:"A remote attacker outside the organization is an external threat source. (Handout 03, p. 2)"},
+      {n:29,q:"Which of the following represents a host-based Indicator of Compromise that may reveal malware presence after a breach?",o:["File Hashes","DNS Requests","Domain Names","Email Subject Lines"],key:"A",explanation:"A file hash is a host-based indicator that can identify a known malicious file. (Handout 02, p. 5)"},
+      {n:30,q:"Which of the following malware components performs the desired activity when activated and is used to delete or modify files to compromise system security?",o:["Crypter","Payload","Dropper","Downloader"],key:"B",explanation:"The payload is the component that performs the malware's intended activity, such as deleting or modifying files. (Handout 03, p. 3)"},
+      {n:31,q:"An intruder pinpoints the computer they want to attack after mapping the network. Which of the following describes this sniffing step?",o:["Extract sensitive information","Determine network topology","Identify the victim’s machine","Discover switch and connect"],key:"C",explanation:"The third step in the handout's sniffing sequence identifies the victim machine. (Handout 06, p. 3)"},
+      {n:32,q:"An audit reveals that session IDs on the company’s web application are short, predictable, and generated sequentially. Which of the following must be enforced to prevent predictable session hijacking?",o:["Use weak encryption protocols","Use long, random numbers as session keys","Implement account lockout for valid session IDs","Apply fewer restrictions to peer-to-peer communication ports"],key:"B",issue:"The stem says session IDs, while the handout and answer choice use session keys in this recommendation.",explanation:"The handout recommends strings or long random numbers as session keys to make identifiers difficult to predict. (Handout 07, pp. 6, 8)"},
+      {n:33,q:"A company’s IDS detected no unusual activity, yet weeks later, the security team found logs showing system mapping and port scans targeting multiple hosts. What should the company have done to detect this reconnaissance earlier?",o:["Review network logs only after scheduled scans","Use a more aggressive firewall with auto-blocking","Assign employees to manually inspect every access point","Monitor for indicators of active scanning behavior and port sweeps"],key:"D",issue:"This answer combines the handout's scan/reconnaissance and indicator-of-compromise material; the specific recommendation to monitor active scanning and port sweeps is an inference, not a quoted instruction.",explanation:"The handout discusses scanning/reconnaissance and indicators of compromise. Monitoring for those indicators is a reasonable application to the described port sweeps. (Handout 02, pp. 6, 9)"},
+      {n:34,q:"A penetration test reveals that database credentials and the web service share the same host machine. Attackers used SQL injection to compromise both layers. Which of the following BEST prevents this?",o:["Host both on the same VLAN for faster response","Deploy the web server in a demilitarized zone separated from the internal network","Separate the web server from the database server physically or logically","Relocate web content to a non-system partition and apply restrictive permissions"],key:"C",issue:"This item compares more than one plausible protection approach; review the handout source rationale after answering.",explanation:"The handout recommends installing the backend database on a server separate from the web server, directly matching C. (Handout 08, p. 7)"},
+      {n:35,q:"A programmer introduced a coding error that allowed writing beyond the allocated buffer size, crashing the system. Which of the following offers the BEST solution?",o:["Block ports","Encrypt disks","Ban remote login","Prevent buffer overflow"],key:"D",explanation:"Preventing writes beyond the permitted input size addresses the described buffer overflow. (Handout 03, p. 7; Handout 08, p. 12)"}
+    ];
+
     const state = {
       screen: "screen-dashboard",
       history: [],
       subjectId: null,
+      period: null,
       handoutId: null,
       mode: null,
       attempt: null
@@ -701,6 +863,7 @@
     function goHome() {
       state.history = [];
       state.subjectId = null;
+      state.period = null;
       state.handoutId = null;
       state.attempt = null;
       showScreen("screen-dashboard");
@@ -719,17 +882,46 @@
       return subjects[state.subjectId] || null;
     }
 
+    function currentPeriodLabel() {
+      return state.period === "finals" ? "Finals" : "Prefinal";
+    }
+
+    function currentHandouts() {
+      if (state.subjectId === "cyber" && state.period === "finals") return cyberFinalsHandouts;
+      const subject = currentSubject();
+      return subject ? subject.handouts : [];
+    }
+
+    function currentExam() {
+      if (state.subjectId === "cyber" && state.period === "finals") return cyberFinalsExam;
+      return exams[state.subjectId];
+    }
+
+    function currentTestKind() {
+      if (state.subjectId === "cyber" && state.period === "finals") return "actual";
+      const subject = currentSubject();
+      return subject ? subject.testKind : "actual";
+    }
+
     function renderDashboard() {
+      if (!["prefinal", "finals"].includes(state.period)) throw new Error("Choose an exam period before opening subjects.");
+      const period = currentPeriodLabel();
+      byId("subject-dashboard-eyebrow").textContent = "3rd Year · 1st Semester · " + period;
+      byId("subject-dashboard-title").textContent = period + " subjects";
+      byId("subject-dashboard-lead").textContent = state.period === "finals"
+        ? "Information Assurance and Security is available for Finals."
+        : "Choose a Prefinal subject to open its existing handouts and reviewer.";
       const grid = byId("subject-grid");
       grid.replaceChildren();
-      for (const subject of Object.values(subjects)) {
+      const periodSubjects = state.period === "finals" ? [subjects.cyber] : Object.values(subjects);
+      for (const subject of periodSubjects) {
         const card = make("button", "subject-card");
         card.type = "button";
         card.setAttribute("data-action", "select-subject");
         card.setAttribute("data-subject", subject.id);
-        card.setAttribute("aria-label", "Open " + subject.name + " Prefinal reviewer");
+        card.setAttribute("aria-label", "Open " + subject.name + " " + period + " subject");
         const name = make("span", "subject-name", subject.name);
-        const code = make("span", "subject-code", subject.code + " · Prefinal" + (subject.testKind === "generated" ? " · Generated practice" : ""));
+        const code = make("span", "subject-code", subject.code + " · " + period + (subject.testKind === "generated" ? " · Generated practice" : ""));
         const arrow = make("span", "card-arrow", "Open subject →");
         card.append(name, code, arrow);
         grid.appendChild(card);
@@ -740,21 +932,24 @@
       const subject = currentSubject();
       if (!subject) throw new Error("Select a subject before opening its study modes.");
       byId("subject-title").textContent = subject.name;
+      byId("subject-period-label").textContent = subject.name + " · " + currentPeriodLabel();
       byId("subject-description").textContent = subject.description;
     }
 
     function renderHandoutMenu() {
       const subject = currentSubject();
       if (!subject) throw new Error("Select a subject before opening handouts.");
-      byId("handout-menu-title").textContent = subject.name + " handouts";
+      const period = currentPeriodLabel();
+      const handouts = currentHandouts();
+      byId("handout-menu-title").textContent = subject.name + " · " + period + " handouts";
       const grid = byId("handout-grid");
       grid.replaceChildren();
-      for (const handout of subject.handouts) {
+      for (const handout of handouts) {
         const card = make("button", "handout-card");
         card.type = "button";
         card.setAttribute("data-action", "open-handout");
         card.setAttribute("data-handout", handout.id);
-        card.append(make("strong", "", handout.title), make("span", "small-label", handout.pages + " · Prefinal"));
+        card.append(make("strong", "", handout.title), make("span", "small-label", handout.pages + " · " + period));
         grid.appendChild(card);
       }
     }
@@ -781,10 +976,10 @@
     function renderHandout(handout) {
       if (!handout) throw new Error("The selected handout was not found.");
       state.handoutTitle = handout.title;
-      byId("handout-subject").textContent = currentSubject().name + " · Prefinal";
+      byId("handout-subject").textContent = currentSubject().name + " · " + currentPeriodLabel();
       byId("handout-title").textContent = handout.title;
       byId("handout-period").textContent = handout.pages + " · Source text is separated from the learner elaboration.";
-      byId("handout-count").textContent = handout.terms.length + " key terms";
+      byId("handout-count").textContent = handout.terms.length + " key terms" + (Array.isArray(handout.details) && handout.details.length ? " · " + handout.details.length + " details" : "");
       const content = byId("handout-content");
       content.replaceChildren();
       const termsHeading = make("h2", "section-title", "Terms and definitions");
@@ -802,8 +997,8 @@
     function renderReviewerSetup() {
       const subject = currentSubject();
       if (!subject) throw new Error("Select a subject before opening the reviewer.");
-      const generated = subject.testKind === "generated";
-      byId("reviewer-subject").textContent = subject.name + " · Prefinal" + (generated ? " · Generated practice test · Not an actual exam" : "");
+      const generated = currentTestKind() === "generated";
+      byId("reviewer-subject").textContent = subject.name + " · " + currentPeriodLabel() + (generated ? " · Generated practice test · Not an actual exam" : "");
       const setupLead = byId("reviewer-setup-lead");
       setupLead.textContent = generated
         ? "Generated from the Prefinal handouts; this is not an actual exam. Unshuffled keeps the blueprint order, while Shuffled randomizes questions and choices."
@@ -823,7 +1018,7 @@
     }
 
     function buildAttempt(mode) {
-      const questions = exams[state.subjectId];
+      const questions = currentExam();
       if (!Array.isArray(questions) || questions.length === 0) throw new Error("No practice test is available for this subject.");
       const order = mode === "shuffled" ? shuffle(questions) : questions.slice();
       const choices = {};
@@ -946,13 +1141,17 @@
       const attempt = state.attempt;
       if (!subject || !attempt) throw new Error("The test could not be rendered because no attempt is active.");
       const counts = getCounts();
-      const generated = subject.testKind === "generated";
-      byId("test-subject").textContent = subject.name + " · Prefinal · Section A (35 items × 2 points)" + (generated ? " · Generated practice test · Not an actual exam" : "");
-      byId("test-title").textContent = subject.code + (generated ? " Prefinal Generated Practice" : " Prefinal Test");
+      const generated = currentTestKind() === "generated";
+      const period = currentPeriodLabel();
+      const finals = state.subjectId === "cyber" && state.period === "finals";
+      byId("test-subject").textContent = subject.name + " · " + period + (finals ? " · 35 items × 2 points" : " · Section A (35 items × 2 points)") + (generated ? " · Generated practice test · Not an actual exam" : "");
+      byId("test-title").textContent = finals ? "IT2501 Final Examination" : subject.code + (generated ? " " + period + " Generated Practice" : " " + period + " Test");
       byId("test-mode-label").textContent = generated
         ? (state.mode === "shuffled" ? "Generated practice · question and choice order randomized" : "Generated practice · blueprint question and choice order")
         : (state.mode === "shuffled" ? "Shuffled practice · question and choice order randomized" : "Unshuffled · original question and choice order");
-      byId("score-live").textContent = "Scored: " + counts.correct + " / " + counts.graded;
+      byId("score-live").textContent = finals
+        ? "Correct: " + counts.correct + " / " + counts.graded + " · Points: " + (counts.correct * 2) + " / 70"
+        : "Scored: " + counts.correct + " / " + counts.graded;
       byId("answered-live").textContent = "Answered: " + counts.answered + " / " + counts.total + " · Not scored: " + counts.ungraded;
       const progress = byId("test-progress");
       progress.setAttribute("aria-valuemax", String(counts.total));
@@ -967,7 +1166,9 @@
         const box = make("section", "final-score");
         box.setAttribute("aria-live", "polite");
         box.appendChild(make("h3", "", "Test complete"));
-        box.appendChild(make("p", "", "Final score: " + counts.correct + " / " + counts.graded + " scored items. Reviewed: " + counts.answered + " / " + counts.total + "."));
+        box.appendChild(make("p", "", finals
+          ? "Final score: " + counts.correct + " / " + counts.graded + " correct · " + (counts.correct * 2) + " / 70 points. Reviewed: " + counts.answered + " / " + counts.total + "."
+          : "Final score: " + counts.correct + " / " + counts.graded + " scored items. Reviewed: " + counts.answered + " / " + counts.total + "."));
         if (counts.ungraded) box.appendChild(make("p", "", counts.ungraded + " item(s) were excluded from scoring because of a source ambiguity or missing correct option."));
         const retake = actionButton("Retake", "retake");
         retake.classList.add("button-primary");
@@ -998,9 +1199,23 @@
       switch (action) {
         case "home": goHome(); return;
         case "back": goBack(); return;
+        case "change-period": goHome(); return;
+        case "select-root-period": {
+          const period = actionElement.getAttribute("data-period");
+          if (!["prefinal", "finals"].includes(period)) throw new Error("Choose a valid exam period.");
+          state.period = period;
+          state.subjectId = null;
+          state.handoutId = null;
+          state.attempt = null;
+          renderDashboard();
+          navigate("screen-subject-dashboard");
+          return;
+        }
         case "select-subject": {
           const id = actionElement.getAttribute("data-subject");
           if (!subjects[id]) throw new Error("The selected subject was not found.");
+          if (state.period === "finals" && id !== "cyber") throw new Error("That subject is not available for Finals.");
+          if (!["prefinal", "finals"].includes(state.period)) throw new Error("Choose an exam period before opening a subject.");
           state.subjectId = id;
           state.handoutId = null;
           state.attempt = null;
@@ -1011,12 +1226,13 @@
         case "open-handouts": {
           const subject = currentSubject();
           if (!subject) throw new Error("Select a subject before opening handouts.");
-          if (subject.handouts.length > 1) {
+          const handouts = currentHandouts();
+          if (handouts.length > 1) {
             renderHandoutMenu();
             navigate("screen-handout-menu");
-          } else if (subject.handouts.length === 1) {
-            state.handoutId = subject.handouts[0].id;
-            renderHandout(subject.handouts[0]);
+          } else if (handouts.length === 1) {
+            state.handoutId = handouts[0].id;
+            renderHandout(handouts[0]);
             navigate("screen-handout");
           } else {
             showError("No handout content is available for this subject yet.");
@@ -1026,7 +1242,7 @@
         case "open-handout": {
           const subject = currentSubject();
           const id = actionElement.getAttribute("data-handout");
-          const handout = subject && subject.handouts.find((item) => item.id === id);
+          const handout = subject && currentHandouts().find((item) => item.id === id);
           if (!handout) throw new Error("The selected handout was not found.");
           state.handoutId = id;
           renderHandout(handout);
@@ -1053,8 +1269,7 @@
     }
 
     try {
-      for (const id of ["nav-controls", "screen-dashboard", "screen-subject", "screen-handout-menu", "screen-handout", "screen-reviewer-setup", "screen-test", "subject-grid", "handout-grid", "handout-content", "question-list", "score-live", "answered-live", "test-progress", "progress-fill", "final-score"]) byId(id);
-      renderDashboard();
+      for (const id of ["nav-controls", "screen-dashboard", "screen-subject-dashboard", "subject-dashboard-eyebrow", "subject-dashboard-title", "subject-dashboard-lead", "screen-subject", "handout-menu-title", "subject-period-label", "handout-subject", "handout-period", "handout-count", "reviewer-subject", "reviewer-setup-lead", "test-subject", "test-title", "test-mode-label", "screen-handout-menu", "screen-handout", "screen-reviewer-setup", "screen-test", "subject-grid", "handout-grid", "handout-content", "question-list", "score-live", "answered-live", "test-progress", "progress-fill", "final-score"]) byId(id);
       showScreen("screen-dashboard");
       byId("app").addEventListener("click", (clickEvent) => {
         if (!(clickEvent.target instanceof Element)) return;
