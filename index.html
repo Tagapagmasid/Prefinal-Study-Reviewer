@@ -142,7 +142,7 @@
         </button>
         <button class="mode-card" type="button" data-action="select-root-period" data-period="finals">
           <span class="mode-title">Finals</span>
-          <span class="small-label">Information Assurance and Security · Handouts 07–08, and AppDev · cumulative Handouts 1–7 with its Finals test.</span>
+          <span class="small-label">Information Assurance and Security · Handouts 07–08; AppDev · Handouts 1–7 and its actual Finals test; Theory of Automata · Handouts 07–08 and two generated practice exams.</span>
         </button>
       </div>
     </section>
@@ -167,7 +167,7 @@
         </button>
         <button class="mode-card" type="button" data-action="open-reviewer">
           <span class="mode-title">Reviewer</span>
-          <span class="small-label">35-question test with Unshuffled and Shuffled modes.</span>
+          <span class="small-label" id="reviewer-mode-description">35-question test with Unshuffled and Shuffled modes.</span>
         </button>
       </div>
     </section>
@@ -192,7 +192,13 @@
       <p class="eyebrow" id="reviewer-subject"></p>
       <h1 class="page-heading" id="reviewer-setup-title">Choose test order</h1>
       <p class="lead" id="reviewer-setup-lead">Unshuffled keeps the exam order and original A-D choices. Shuffled randomizes questions and choices for practice.</p>
-      <div class="mode-grid">
+      <div id="exam-picker" class="subject-grid" aria-label="Available practice exams" hidden></div>
+      <section id="selected-exam" class="note-box" aria-live="polite" hidden>
+        <p><strong>Selected practice exam: </strong><span id="selected-exam-title"></span></p>
+        <p id="selected-exam-description"></p>
+        <button class="button" type="button" data-action="change-exam">Choose a different exam</button>
+      </section>
+      <div class="mode-grid" id="mode-options">
         <button class="mode-card" type="button" data-action="start-test" data-mode="unshuffled">
           <span class="mode-title">Unshuffled</span>
           <span class="small-label" id="unshuffled-mode-description">Keeps the question and choice order provided for this reviewer.</span>
@@ -850,6 +856,1115 @@
       ]
     };
 
+    const automataFinalsHandouts = [
+  {
+    "id": "automata-pda-finals",
+    "title": "[7] Pushdown Automata (PDA) [Finals]",
+    "pages": "4 pages",
+    "terms": [
+      {
+        "term": "Pushdown automata (PDA)",
+        "page": "p. 1",
+        "sourceText": "Pushdown automata, also called PDA, is the machine format of a context-free language.",
+        "elaboration": "The PDA recognizes its input while using a stack as extra memory.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "PDA 7-tuple",
+        "page": "p. 1",
+        "sourceText": "M = (Q, Σ, Γ, δ, q0, z0, F)",
+        "elaboration": "Q is the state set, Σ the input alphabet, Γ the stack alphabet, δ the transition function, q0 the initial state, z0 the stack-bottom symbol, and F the final-state set.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "PDA stack memory",
+        "page": "p. 1",
+        "sourceText": "PDA is a finite automaton (FA) augmented with an external stack memory. The addition of a stack is used to provide a last-in-first-out memory management capability to the PDA.",
+        "elaboration": "The stack lets a PDA store symbols and work with the most recently added symbol first.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "PDA memory capacity",
+        "page": "p. 1",
+        "sourceText": "PDA can store a limitless amount of information on the stack, but it can only access a limited amount of information.",
+        "elaboration": "The stack can grow, while each move works with the currently available stack-top information.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "PDA parser application",
+        "page": "p. 1",
+        "sourceText": "The concept of PDA is useful in designing parsers or syntax analyzers. Parsing is a part of the compilation process, while a parser verifies the text's syntax.",
+        "elaboration": "A parser uses syntax rules to check whether a program's structure is valid.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Input Tape",
+        "page": "p. 1",
+        "sourceText": "This contains a specific number of squares that contain a single input symbol. The string placed in the input tape is traversed from left to right.",
+        "elaboration": "Each square holds one input symbol, which the PDA processes from left to right.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Reading Head",
+        "page": "p. 1",
+        "sourceText": "This scans each square in the input tape and reads the input from the tape. The reading head moves from left to right.",
+        "elaboration": "The reading head reads the next symbol and passes it to the finite control.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Finite Control",
+        "page": "p. 1",
+        "sourceText": "This serves as the control unit of the PDA. A two-way head is added with the finite control to the stack top. Depending on the input taken from the input tape and the input from the stack top. Then, the finite control decides which state the PDA will move and which stack symbol it will push or pop, or do nothing on the stack.",
+        "elaboration": "The next state and stack operation depend on the current input and stack top.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Push and Pop",
+        "page": "p. 1",
+        "sourceText": "Push: One stack symbol is added at the top of the stack.\nPop: One stack symbol is deleted from the top of the stack.",
+        "elaboration": "Push adds the next symbol to the stack top; pop removes the top symbol.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "PDA transition notation",
+        "page": "p. 1",
+        "sourceText": "The notation a, b → c was used on the transition between states qi and qj to mean to come up with the transition δ(qi, a, b) = {(qj, c)}.",
+        "elaboration": "Read input a while checking stack symbol b, then move to qj and replace the stack top with c.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Instantaneous Description (ID)",
+        "page": "p. 2",
+        "sourceText": "Instantaneous description (ID) describes the configuration of the PDA at a given instance. It remembers the state's information and the stack content at a given instance of time.",
+        "elaboration": "An ID records the current state, remaining input, and stack at one moment.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "PDA ID triple",
+        "page": "p. 2",
+        "sourceText": "ID is expressed as a triple (q, w, s)",
+        "elaboration": "q is the current state, w the remaining input, and s the stack content.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Acceptance by Final State",
+        "page": "p. 2",
+        "sourceText": "A string can be declared as accepted by the final state if, after the total traversal of the input string, the PDA enters into its final state.",
+        "elaboration": "All input must be consumed before final-state acceptance.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Acceptance by Empty Stack",
+        "page": "p. 2",
+        "sourceText": "A string can be declared as accepted by an empty stack if, after processing all the input string characters, the stack is empty after reading the rightmost input character.",
+        "elaboration": "The input must be consumed and the stack must be empty.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Deterministic Pushdown Automata (DPDA)",
+        "page": "p. 3",
+        "sourceText": "A PDA is considered deterministic if all derivations in the design only give a single move.",
+        "elaboration": "A DPDA has only one available move for a derivation.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Nondeterministic Pushdown Automata (NPDA)",
+        "page": "p. 3",
+        "sourceText": "A PDA is considered non-deterministic if one of the derivations generates more than one move.",
+        "elaboration": "An NPDA can branch to multiple possible moves.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Palindromes",
+        "page": "p. 4",
+        "sourceText": "Odd palindromes are those in which the number of characters are odd, and even palindrome are those in which the number of characters are even.",
+        "elaboration": "The handout demonstrates an NPDA for palindromes over a and b and lists ε among its examples.",
+        "sourceLabel": "Exact handout wording"
+      }
+    ],
+    "details": [
+      {
+        "title": "Equal numbers of a's and b's",
+        "page": "pp. 2–3",
+        "sourceLabel": "Handout summary (not a direct quotation)",
+        "sourceText": "The input can start with either a or b. Whenever the stack top and the tape symbol are different, pop off from the stack. When the entire tape is read, if the stack becomes empty, then the string is accepted.",
+        "elaboration": "The stack tracks unmatched symbols; matching counts can be accepted when processing ends with an empty stack."
+      },
+      {
+        "title": "Language {0ⁿ1²ⁿ | n ≥ 1}",
+        "page": "p. 3",
+        "sourceLabel": "Exact handout wording",
+        "sourceText": "The machine needs to match each '0' with two 1's.",
+        "elaboration": "The example uses states to count each pair of 1s and pops one stored 0 for every second 1."
+      },
+      {
+        "title": "Palindrome examples",
+        "page": "p. 4",
+        "sourceLabel": "Exact handout wording",
+        "sourceText": "'a', 'b', 'aa', 'bb', 'aba', 'bab', 'aaa', 'bbb', and ε.",
+        "elaboration": "The handout lists odd and even palindromes, including the empty string."
+      }
+    ]
+  },
+  {
+    "id": "automata-tm-finals",
+    "title": "[8] Basics of Turing Machines (TM) [Finals]",
+    "pages": "2 pages",
+    "terms": [
+      {
+        "term": "Turing Machine (TM)",
+        "page": "p. 1",
+        "sourceText": "Turing Machines (TM), first described by Alan Mathison Turing, are simple abstract computational devices intended to help investigate the extent and limitations of what can be computed.",
+        "elaboration": "A TM is a model for describing computation with a tape, a head, and state-based rules.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "TM grammar class",
+        "page": "p. 1",
+        "sourceText": "A TM accepts languages generated by Type 0 grammars (recursively enumerable set).",
+        "elaboration": "This handout associates Turing machines with Type 0 grammars.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Turing-machine 7-tuple",
+        "page": "p. 1",
+        "sourceText": "M = (Q, Σ, Γ, δ, q0, B, F)",
+        "elaboration": "Q is the state set, Σ the input symbols, Γ the tape symbols including blanks, δ the transition function, q0 the initial state, B the blank, and F the final states.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "TM transition function",
+        "page": "p. 1",
+        "sourceText": "δ : Q × Γ → (Q × Γ × {L, R, H})",
+        "elaboration": "A transition reads a state and tape symbol, then specifies a new state, symbol to write, and head direction or halt.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "TM tape, head, and state register",
+        "page": "p. 1",
+        "sourceText": "It contains a reading head which reads the input tape and a state register which stores the state of the TM.",
+        "elaboration": "The head reads and writes tape cells while the register tracks the current state.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Effect of a transition",
+        "page": "p. 1",
+        "sourceText": "The machine writes b to the current tape cell, overwriting a.\nThe current state changes from qi to qj.\nThe tape head moves to the left or right by one cell, depending on whether d is L (left shift), R (right shift), or H (halt).",
+        "elaboration": "A transition updates the current cell, changes state, and moves or halts.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Infinite loop",
+        "page": "p. 1",
+        "sourceText": "A TM may sometimes enter into an infinite loop where the processing is recursively repeated and does not stop.",
+        "elaboration": "An infinite loop means the machine does not halt.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Turing assumptions",
+        "page": "p. 1",
+        "sourceText": "No creativity implies that each step in the calculation must be fully spelled out.\nThe list of instructions followed must be finite.\nEach individual step in the calculation must take a finite amount of time to complete.\nIntermediate results may need to be calculated, so a scratch-pad area is needed.\nThere must be a way to keep track of the current step of the calculation.\nThere must be a way to view the complete current state of the calculation.",
+        "elaboration": "These assumptions describe a fully specified, finite procedure that can track and inspect its progress.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "1's complement example",
+        "page": "p. 1",
+        "sourceText": "While moving to the right, if the input symbol is 1, the machine should change it to 0.\nWhile moving to the right, if the input symbol is 0, the machine should change it to 1.\nThe machine must halt on B.",
+        "elaboration": "The example flips each binary digit while moving right, then halts when it reaches the blank.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Unary number representation",
+        "page": "p. 2",
+        "sourceText": "To utilize a Turing machine (TM) as a computational machine, it is required to place the integer numbers as B0ᵐB.",
+        "elaboration": "In the handout's example, a number is represented by a run of 0 symbols bracketed by blanks.",
+        "sourceLabel": "Exact handout wording"
+      },
+      {
+        "term": "Addition on the tape",
+        "page": "p. 2",
+        "sourceText": "For f(m, n) = m + n, the numbers m and n are to be placed on the tape as B0ᵐ10ⁿB, where 1 is a separator for the numbers m and n. Once the process is completed and the TM halts, the tape would have the contents as B0⁽ᵐ⁺ⁿ⁾B, which is the required result of computation.",
+        "elaboration": "The tape stores two unary numbers separated by 1 and leaves their sum as one unary run of 0s.",
+        "sourceLabel": "Exact handout wording"
+      }
+    ],
+    "details": [
+      {
+        "title": "1's complement transitions",
+        "page": "p. 1",
+        "sourceLabel": "Exact handout wording",
+        "sourceText": "δ(q0, 0) → (q0, 1, R)\nδ(q0, 1) → (q0, 0, R)\nδ(q0, B) → (qA, B, H)",
+        "elaboration": "Each 0/1 is flipped while the head moves right; on B the machine enters qA and halts."
+      },
+      {
+        "title": "Addition example: 2 + 3",
+        "page": "p. 2",
+        "sourceLabel": "Handout example",
+        "sourceText": "Let a = 2 and b = 3.\nB0²10³B → B05B",
+        "elaboration": "The input has two 0s, a separator 1, and three 0s; the result is five 0s between blanks."
+      }
+    ]
+  }
+];
+
+    const automataFinalExams = [
+  {
+    "id": "finals-full-coverage",
+    "title": "Finals Full-Coverage Practice",
+    "description": "35 generated items covering Handouts 07–08: Pushdown Automata and Turing Machines.",
+    "questions": [
+      {
+        "n": 1,
+        "q": "What feature allows a pushdown automaton to recognize some non-regular languages?",
+        "o": [
+          "A finite set of states",
+          "An external stack memory",
+          "The bottom-of-stack symbol",
+          "A blank tape symbol"
+        ],
+        "key": "B",
+        "explanation": "The stack gives the PDA last-in-first-out memory. (Handout 07, p. 1)"
+      },
+      {
+        "n": 2,
+        "q": "Which is the formal 7-tuple for a pushdown automaton?",
+        "o": [
+          "M = (Q, Σ, δ, q0, F)",
+          "M = (Q, Σ, Γ, δ, q0, B, F)",
+          "M = (Q, Σ, Γ, δ, q0, z0, F)",
+          "M = (V, T, P, S, Γ, q0, F)"
+        ],
+        "key": "C",
+        "explanation": "The PDA tuple is (Q, Σ, Γ, δ, q0, z0, F). (Handout 07, p. 1)"
+      },
+      {
+        "n": 3,
+        "q": "In the PDA tuple M = (Q, Σ, Γ, δ, q0, z0, F), what does Γ represent?",
+        "o": [
+          "The finite set of stack symbols",
+          "The finite set of final states",
+          "The input alphabet",
+          "The initial state"
+        ],
+        "key": "A",
+        "explanation": "Γ is the finite set of stack symbols. (Handout 07, p. 1)"
+      },
+      {
+        "n": 4,
+        "q": "Which transition-function form is given for a PDA in Handout 07?",
+        "o": [
+          "Q × Γ → Q",
+          "Q × Σ → 2Q",
+          "Q × (Σ ∪ {ε}) → Q",
+          "Q × (Σ ∪ {ε}) × Γ → (Q, Γ)"
+        ],
+        "key": "D",
+        "explanation": "This is the transition-function form printed in Handout 07. (Handout 07, p. 1)"
+      },
+      {
+        "n": 5,
+        "q": "Which memory behavior does the PDA stack provide?",
+        "o": [
+          "A finite set of states",
+          "Last-in-first-out",
+          "A finite set of stack symbols",
+          "A transition function"
+        ],
+        "key": "B",
+        "explanation": "The handout describes the stack as providing LIFO memory. (Handout 07, p. 1)"
+      },
+      {
+        "n": 6,
+        "q": "Which component scans each input-tape square and sends the read symbol to the PDA's finite control?",
+        "o": [
+          "Stack",
+          "Finite control",
+          "Reading head",
+          "Stack-bottom symbol"
+        ],
+        "key": "C",
+        "explanation": "The reading head scans the tape and sends input to finite control. (Handout 07, p. 1)"
+      },
+      {
+        "n": 7,
+        "q": "In a PDA, what does the finite control decide using the input and stack-top information?",
+        "o": [
+          "The next state and whether to push, pop, or leave the stack unchanged",
+          "The initial state and stack-bottom symbol",
+          "The finite set of final states",
+          "The input alphabet and stack-symbol set"
+        ],
+        "key": "A",
+        "explanation": "The finite control chooses a state and stack action from the input and stack-top information. (Handout 07, p. 1)"
+      },
+      {
+        "n": 8,
+        "q": "What does the transition label a, b → c mean?",
+        "o": [
+          "Read c, replace a on the input tape with b",
+          "Read a and b as two input symbols, then move to c",
+          "Push a and c, then pop b",
+          "δ(qi, a, b) = (qj, c)"
+        ],
+        "key": "D",
+        "explanation": "The label means δ(qi, a, b) = (qj, c). (Handout 07, p. 1)"
+      },
+      {
+        "n": 9,
+        "q": "An instantaneous description of a PDA is written as (q, w, s). What does w represent?",
+        "o": [
+          "The current stack top",
+          "The remaining, unconsumed input",
+          "The set of final states",
+          "The input alphabet"
+        ],
+        "key": "B",
+        "explanation": "w is the unconsumed input. (Handout 07, p. 2)"
+      },
+      {
+        "n": 10,
+        "q": "In the PDA instantaneous description used in Handout 07, how is the stack content ordered?",
+        "o": [
+          "The bottom symbol is leftmost and the top is rightmost",
+          "The leftmost symbol is the initial state",
+          "The leftmost symbol is the top and the rightmost is the bottom",
+          "The stack is represented only by its finite set of stack symbols"
+        ],
+        "key": "C",
+        "explanation": "The leftmost stack symbol is the top; the rightmost is the bottom. (Handout 07, p. 2)"
+      },
+      {
+        "n": 11,
+        "q": "When is a string accepted by a PDA through acceptance by final state?",
+        "o": [
+          "After the input is fully traversed, the PDA enters a final state",
+          "After all input is processed, the stack is empty",
+          "Before reading input, the PDA is in its initial state",
+          "After processing input, the stack contains its bottom symbol"
+        ],
+        "key": "A",
+        "explanation": "Final-state acceptance requires full input traversal and entry into a final state. (Handout 07, p. 2)"
+      },
+      {
+        "n": 12,
+        "q": "When is a string accepted by a PDA through acceptance by empty stack?",
+        "o": [
+          "When the input contains ε",
+          "When the PDA reaches any state",
+          "When the stack is empty before reading input",
+          "After processing the entire input, the stack is empty"
+        ],
+        "key": "D",
+        "explanation": "Empty-stack acceptance requires an empty stack after all input has been processed. (Handout 07, p. 2)"
+      },
+      {
+        "n": 13,
+        "q": "In the Handout 07 strategy for a PDA that accepts strings with equal numbers of a's and b's, what happens when the next input differs from the stack top?",
+        "o": [
+          "The input symbol is pushed onto the stack",
+          "The top stack symbol is popped",
+          "The stack is left unchanged",
+          "The machine enters a final state"
+        ],
+        "key": "B",
+        "explanation": "The equal-count example pops when the input symbol differs from the stack top. (Handout 07, p. 2)"
+      },
+      {
+        "n": 14,
+        "q": "For the language L = {0ⁿ1²ⁿ | n ≥ 1}, what does the PDA strategy in Handout 07 do?",
+        "o": [
+          "Push one marker for each 1 and pop once for every two 0s",
+          "Push one marker for each 0 and pop it for every second 1",
+          "Push two markers for each 1 and pop one for each 0",
+          "Read only 0s and accept before reading any 1"
+        ],
+        "key": "B",
+        "explanation": "The example stores one marker per 0 and pops for each second 1. (Handout 07, p. 3)"
+      },
+      {
+        "n": 15,
+        "q": "What makes a pushdown automaton deterministic (DPDA), according to Handout 07?",
+        "o": [
+          "It has no stack",
+          "It accepts only palindromes",
+          "Its derivations give only a single move",
+          "It has multiple moves for the same input and stack symbol"
+        ],
+        "key": "C",
+        "explanation": "A DPDA gives a single move for each derivation in its design. (Handout 07, p. 3)"
+      },
+      {
+        "n": 16,
+        "q": "Which statement describes a nondeterministic pushdown automaton (NPDA)?",
+        "o": [
+          "Its input and stack information always produce a single move",
+          "A state and input/stack-symbol combination can give more than one move",
+          "It accepts only by final state and never by empty stack",
+          "It has no stack symbols"
+        ],
+        "key": "B",
+        "explanation": "The handout describes multiple possible moves for an NPDA. (Handout 07, p. 3)"
+      },
+      {
+        "n": 17,
+        "q": "According to Handout 07, deterministic context-free languages are:",
+        "o": [
+          "A subset of the languages accepted by NPDAs",
+          "A superset of context-free languages",
+          "The same as regular languages",
+          "A class accepted only by finite automata"
+        ],
+        "key": "A",
+        "explanation": "The handout states DCFLs are a subset of NPDA-accepted languages. (Handout 07, p. 3)"
+      },
+      {
+        "n": 18,
+        "q": "Which language is specifically identified in Handout 07 as one for which an NPDA can be constructed?",
+        "o": [
+          "Strings with an equal number of a's and b's",
+          "Strings of the form aⁿbⁿ, n ≥ 1",
+          "Palindromes over a and b",
+          "Strings of the form 0ⁿ1²ⁿ, n ≥ 1"
+        ],
+        "key": "C",
+        "explanation": "The handout names palindromes over a and b as an NPDA example. (Handout 07, p. 3)"
+      },
+      {
+        "n": 19,
+        "q": "A palindrome with three characters is classified in Handout 07 as which type?",
+        "o": [
+          "An even palindrome",
+          "An odd palindrome",
+          "A deterministic pushdown automaton",
+          "A nondeterministic pushdown automaton"
+        ],
+        "key": "B",
+        "explanation": "Odd and even palindromes differ by odd or even character count. (Handout 07, p. 4)"
+      },
+      {
+        "n": 20,
+        "q": "Which statement about ε is supported by the PDA palindrome example in Handout 07?",
+        "o": [
+          "ε is not a palindrome because it has no symbols",
+          "ε is accepted only by a deterministic PDA",
+          "ε must be pushed onto the stack as a symbol",
+          "ε is listed among the palindrome examples"
+        ],
+        "key": "D",
+        "explanation": "ε appears in the handout's palindrome examples. (Handout 07, p. 4)"
+      },
+      {
+        "n": 21,
+        "q": "Which grammar type is identified in Handout 08 as accepted by a Turing machine?",
+        "o": [
+          "Type 0",
+          "Type 1 only",
+          "Type 2 only",
+          "Type 3 only"
+        ],
+        "key": "A",
+        "explanation": "Handout 08 associates Turing machines with Type 0 grammars. (Handout 08, p. 1)"
+      },
+      {
+        "n": 22,
+        "q": "Which is the formal 7-tuple for a Turing machine in Handout 08?",
+        "o": [
+          "M = (Q, Σ, Γ, δ, q0, z0, F)",
+          "M = (Q, Σ, δ, q0, F)",
+          "M = (Q, Σ, Γ, δ, q0, B, F)",
+          "M = (Q, Σ, Γ, δ, q0, F, B)"
+        ],
+        "key": "C",
+        "explanation": "This is the Turing-machine 7-tuple shown in the handout. (Handout 08, p. 1)"
+      },
+      {
+        "n": 23,
+        "q": "Which mapping is used for the Turing-machine transition function in Handout 08?",
+        "o": [
+          "Q × Σ → Q",
+          "Q × Γ → (Q × Γ × {L, R, H})",
+          "Q × (Σ ∪ {ε}) × Γ → (Q, Γ)",
+          "Q × Σ → 2Q"
+        ],
+        "key": "B",
+        "explanation": "This is the transition mapping given in the handout. (Handout 08, p. 1)"
+      },
+      {
+        "n": 24,
+        "q": "If δ(qi, a) = (qj, b, R), what actions does the machine perform?",
+        "o": [
+          "It writes a, changes to qi, and moves left",
+          "It writes b, changes to qj, and moves right",
+          "It writes b, remains in qi, and halts",
+          "It reads b, changes to qj, and moves left"
+        ],
+        "key": "B",
+        "explanation": "The transition writes b, changes to qj, and moves right. (Handout 08, p. 1)"
+      },
+      {
+        "n": 25,
+        "q": "What does B denote in the Turing-machine tuple?",
+        "o": [
+          "A bottom-of-stack symbol",
+          "A binary input symbol",
+          "A blank symbol on the tape",
+          "A final-state set"
+        ],
+        "key": "C",
+        "explanation": "B is the blank symbol. (Handout 08, p. 1)"
+      },
+      {
+        "n": 26,
+        "q": "Which description matches the Turing machine in Handout 08?",
+        "o": [
+          "An infinite-length tape divided into cells, with a reading head and a state register",
+          "A finite input tape, reading head, and finite control",
+          "An input tape, reading head, finite control, and stack",
+          "A finite-length tape divided into cells with a reading head"
+        ],
+        "key": "A",
+        "explanation": "The handout describes an infinite cell tape, reading head, and state register. (Handout 08, p. 1)"
+      },
+      {
+        "n": 27,
+        "q": "Under the description in Handout 08, when is an input string accepted by a Turing machine?",
+        "o": [
+          "Whenever the tape contains a blank",
+          "When the machine reaches a final or accepting state",
+          "After exactly one transition",
+          "Only when the head returns to its starting cell"
+        ],
+        "key": "B",
+        "explanation": "Reaching an accepting/final state means the input is accepted. (Handout 08, p. 1)"
+      },
+      {
+        "n": 28,
+        "q": "What happens when a Turing machine enters an infinite loop?",
+        "o": [
+          "It immediately enters a final state",
+          "It erases the input and accepts",
+          "It keeps repeating computation without stopping",
+          "It changes into a pushdown automaton"
+        ],
+        "key": "C",
+        "explanation": "An infinite loop repeats without stopping. (Handout 08, p. 1)"
+      },
+      {
+        "n": 29,
+        "q": "Which is one of Turing's assumptions listed in Handout 08?",
+        "o": [
+          "Every calculation must use an infinite list of instructions",
+          "The machine cannot keep track of its current step",
+          "Each individual step in a calculation takes a finite amount of time",
+          "Intermediate results cannot be stored"
+        ],
+        "key": "C",
+        "explanation": "Each calculation step must take finite time. (Handout 08, p. 1)"
+      },
+      {
+        "n": 30,
+        "q": "In Handout 08, what does the assumption of “no creativity” mean?",
+        "o": [
+          "Each step in the calculation must be fully spelled out",
+          "The instruction list must be infinite",
+          "The machine cannot track its current step",
+          "Intermediate results cannot be calculated"
+        ],
+        "key": "A",
+        "explanation": "“No creativity” means that each calculation step must be fully spelled out. (Handout 08, p. 1)"
+      },
+      {
+        "n": 31,
+        "q": "Why does Handout 08 say a scratch-pad area is needed?",
+        "o": [
+          "To store the final-state set",
+          "Intermediate results may need to be calculated",
+          "To turn a PDA into an NFA",
+          "To replace the input alphabet"
+        ],
+        "key": "B",
+        "explanation": "The scratch-pad area holds intermediate results. (Handout 08, p. 1)"
+      },
+      {
+        "n": 32,
+        "q": "Which group lists three assumptions stated in Handout 08?",
+        "o": [
+          "The instruction list is finite; the current step can be tracked; the complete current state can be viewed",
+          "The instruction list is infinite; intermediate results cannot be calculated; the current step cannot be tracked",
+          "Every step takes infinite time; the complete state cannot be viewed; the instruction list is finite",
+          "The instruction list is finite; the current step cannot be tracked; the complete current state cannot be viewed"
+        ],
+        "key": "A",
+        "explanation": "These are three listed assumptions: a finite instruction list, a way to track the current step, and a way to view the complete current state. (Handout 08, p. 1)"
+      },
+      {
+        "n": 33,
+        "q": "In the 1's-complement example, what does the machine do when it reads 0?",
+        "o": [
+          "Writes 0 and moves left",
+          "Writes B and halts",
+          "Writes 1 and moves right",
+          "Writes 1 and moves left"
+        ],
+        "key": "C",
+        "explanation": "Reading 0 changes it to 1 and moves right. (Handout 08, p. 1)"
+      },
+      {
+        "n": 34,
+        "q": "In that same 1's-complement example, what transition is used when the machine reaches B?",
+        "o": [
+          "δ(q0, B) → (qA, B, H)",
+          "δ(q0, B) → (q0, 0, L)",
+          "δ(q0, B) → (qA, 1, R)",
+          "δ(qA, B) → (q0, B, R)"
+        ],
+        "key": "A",
+        "explanation": "On B, the example moves to qA, keeps B, and halts. (Handout 08, p. 1)"
+      },
+      {
+        "n": 35,
+        "q": "For adding m and n using the unary representation described in Handout 08, which input and output pair is correct?",
+        "o": [
+          "Input B0ᵐB; output B0ⁿB",
+          "Input B0ᵐ10ⁿB; output B0⁽ᵐ⁺ⁿ⁾B",
+          "Input 0ᵐB0ⁿ; output 0ᵐ10ⁿ",
+          "Input B0ᵐ⁺ⁿB; output B0ᵐ10ⁿB"
+        ],
+        "key": "B",
+        "explanation": "The handout encodes the input as B0ᵐ10ⁿB and gives B0⁽ᵐ⁺ⁿ⁾B as the output. (Handout 08, p. 2)"
+      }
+    ]
+  },
+  {
+    "id": "comprehensive-final",
+    "title": "Comprehensive Final Practice",
+    "description": "35 generated items mixed across Prelim, Midterm, Prefinal, and Finals Handouts 01–08.",
+    "questions": [
+      {
+        "n": 1,
+        "q": "A finite automaton produces an output based on both its current state and current input. What type of machine is it?",
+        "o": [
+          "Moore machine",
+          "Mealy machine",
+          "Pushdown automaton",
+          "Turing machine"
+        ],
+        "key": "B",
+        "explanation": "Mealy output depends on current state and current input. (Handout 04, p. 4)"
+      },
+      {
+        "n": 2,
+        "q": "What is the power set of a set?",
+        "o": [
+          "The set of all subsets of that set",
+          "The set of all elements outside the universal set",
+          "The set of ordered pairs from two sets",
+          "The set of elements that belong to exactly one relation"
+        ],
+        "key": "A",
+        "explanation": "The power set contains all subsets of a set. (Handout 01, p. 1)"
+      },
+      {
+        "n": 3,
+        "q": "In a leftmost derivation, which non-terminal is replaced at each step?",
+        "o": [
+          "The rightmost non-terminal",
+          "The start symbol only",
+          "The leftmost non-terminal",
+          "Any terminal symbol"
+        ],
+        "key": "C",
+        "explanation": "LMD replaces the leftmost non-terminal each step. (Handout 06, p. 1)"
+      },
+      {
+        "n": 4,
+        "q": "Which is the formal definition of a finite automaton given in Handout 03?",
+        "o": [
+          "M = {Q, Σ, δ, q0, F}",
+          "M = (Q, Σ, Γ, δ, q0, z0, F)",
+          "M = (V, T, P, S)",
+          "M = (Q, Σ, Γ, δ, q0, B, F)"
+        ],
+        "key": "A",
+        "explanation": "The FA is defined by Q, Σ, δ, q0, and F. (Handout 03, p. 1)"
+      },
+      {
+        "n": 5,
+        "q": "What extra memory does a PDA have compared with a finite automaton?",
+        "o": [
+          "An output function",
+          "An external stack",
+          "A second input alphabet",
+          "A parse tree"
+        ],
+        "key": "B",
+        "explanation": "A PDA augments an FA with an external stack. (Handout 07, p. 1)"
+      },
+      {
+        "n": 6,
+        "q": "What does an alphabet Σ mean in formal-language terminology?",
+        "o": [
+          "A finite collection of symbols",
+          "The set of all final states",
+          "The set of all strings accepted by a machine",
+          "A sequence of production rules"
+        ],
+        "key": "A",
+        "explanation": "An alphabet is a finite collection of symbols. (Handout 02, p. 1)"
+      },
+      {
+        "n": 7,
+        "q": "Which regular-expression operation has the highest precedence?",
+        "o": [
+          "Union",
+          "Concatenation",
+          "Parsing",
+          "Closure"
+        ],
+        "key": "D",
+        "explanation": "Closure has the highest precedence. (Handout 05, p. 1)"
+      },
+      {
+        "n": 8,
+        "q": "Which statement about a deterministic finite automaton is correct?",
+        "o": [
+          "It allows an empty-string transition",
+          "It can have multiple next states for one input from a state",
+          "It does not accept a null move",
+          "Its transition function maps Q × Σ to 2Q"
+        ],
+        "key": "C",
+        "explanation": "A DFA does not accept null moves. (Handout 04, p. 1)"
+      },
+      {
+        "n": 9,
+        "q": "What set is described by A − B?",
+        "o": [
+          "Elements in A that are not in B",
+          "Elements in both A and B",
+          "Elements in B that are not in A",
+          "All ordered pairs from A and B"
+        ],
+        "key": "A",
+        "explanation": "A − B contains elements in A that are not in B. (Handout 01, p. 2)"
+      },
+      {
+        "n": 10,
+        "q": "Given δ(qi, a) = (qj, b, R) for a Turing machine, what happens?",
+        "o": [
+          "The machine writes b, changes state to qj, and moves right",
+          "The machine writes a, changes state to qi, and moves left",
+          "The machine pushes b onto a stack and halts",
+          "The machine reads b and moves to the left"
+        ],
+        "key": "A",
+        "explanation": "The transition writes b, changes to qj, and moves right. (Handout 08, p. 1)"
+      },
+      {
+        "n": 11,
+        "q": "When does a finite automaton accept a string?",
+        "o": [
+          "When it has visited every state",
+          "When all symbols have been traversed and the machine ends in a final state",
+          "When the first symbol leads to any state",
+          "When it has at least three transitions"
+        ],
+        "key": "B",
+        "explanation": "The full string must be traversed and the machine must end in a final state. (Handout 03, p. 3)"
+      },
+      {
+        "n": 12,
+        "q": "Which Chomsky type is a regular grammar?",
+        "o": [
+          "Type 0",
+          "Type 1",
+          "Type 2",
+          "Type 3"
+        ],
+        "key": "D",
+        "explanation": "Regular grammars are Type 3. (Handout 02, p. 1)"
+      },
+      {
+        "n": 13,
+        "q": "When does an NFA accept a string?",
+        "o": [
+          "If at least one possible path ends in a final state after the input is processed",
+          "Only if every possible path ends in a final state",
+          "Only if it has one transition for every symbol",
+          "If it enters a dead state"
+        ],
+        "key": "A",
+        "explanation": "An NFA accepts if at least one possible transition path ends in a final state. (Handout 04, p. 2)"
+      },
+      {
+        "n": 14,
+        "q": "In a parse tree, what does the root represent?",
+        "o": [
+          "The last terminal in the derived string",
+          "The first production body",
+          "The start symbol",
+          "The rightmost non-terminal"
+        ],
+        "key": "C",
+        "explanation": "The parse-tree root is the start symbol. (Handout 06, p. 2)"
+      },
+      {
+        "n": 15,
+        "q": "A relation R on a set is symmetric when:",
+        "o": [
+          "aRb implies bRa",
+          "aRb and bRc imply aRc",
+          "every element is related to itself",
+          "aRb implies that a and b must be equal"
+        ],
+        "key": "A",
+        "explanation": "Symmetry means aRb implies bRa. (Handout 01, p. 2)"
+      },
+      {
+        "n": 16,
+        "q": "Which best describes (01)*?",
+        "o": [
+          "One or more 01 blocks, with no empty string",
+          "Any string containing 01 at least once",
+          "Zero or more repetitions of 01, including ε",
+          "Strings with an equal number of 0s and 1s in any order"
+        ],
+        "key": "C",
+        "explanation": "Star means zero or more copies, including ε. (Handout 05, p. 1)"
+      },
+      {
+        "n": 17,
+        "q": "Which compiler component is identified in Handout 03 as designed using finite automata?",
+        "o": [
+          "Lexical analyzer",
+          "Syntax-error report",
+          "Pushdown stack",
+          "Turing tape"
+        ],
+        "key": "A",
+        "explanation": "The first compiler phase, the lexical analyzer, is designed using finite automata. (Handout 03, p. 1)"
+      },
+      {
+        "n": 18,
+        "q": "In a Moore machine, the output depends on:",
+        "o": [
+          "The current input only",
+          "The previous state and next state",
+          "The present state only",
+          "The stack top and current input"
+        ],
+        "key": "C",
+        "explanation": "Moore output is associated with the present state. (Handout 04, p. 4)"
+      },
+      {
+        "n": 19,
+        "q": "Which notation can represent the concatenation of regular expressions R1 and R2?",
+        "o": [
+          "L(R1 + R2)",
+          "L(R1R2)",
+          "L(R1 / R2)",
+          "L(R1 − R2)"
+        ],
+        "key": "B",
+        "explanation": "Concatenation is written with a dot or by placing expressions together. (Handout 05, p. 1)"
+      },
+      {
+        "n": 20,
+        "q": "What does the base step of proof by induction establish?",
+        "o": [
+          "The theorem is false for the initial value",
+          "The statement is true for the initial value",
+          "The statement is true for every possible real number",
+          "The inductive hypothesis is unnecessary"
+        ],
+        "key": "B",
+        "explanation": "The base step proves the initial value. (Handout 02, p. 3)"
+      },
+      {
+        "n": 21,
+        "q": "A function that is both one-to-one and onto is called a:",
+        "o": [
+          "Bijection",
+          "Many-to-one function",
+          "Into function",
+          "Relation matrix"
+        ],
+        "key": "A",
+        "explanation": "A bijection is one-to-one and onto. (Handout 01, p. 3)"
+      },
+      {
+        "n": 22,
+        "q": "How is a self-loop counted when finding the degree of a vertex?",
+        "o": [
+          "It is not counted",
+          "It is counted once",
+          "It is counted twice",
+          "It changes the vertex into a root"
+        ],
+        "key": "C",
+        "explanation": "A self-loop contributes two to the vertex degree. (Handout 02, p. 2)"
+      },
+      {
+        "n": 23,
+        "q": "Which form describes a context-free grammar production in Handout 06?",
+        "o": [
+          "A → x, where A is a non-terminal and x is a string of terminals and non-terminals",
+          "x → A, where x must contain only terminals",
+          "A → A only, with no terminals allowed",
+          "A → x only when A is a terminal"
+        ],
+        "key": "A",
+        "explanation": "A CFG production has one non-terminal on the left and a string of terminals/non-terminals on the right. (Handout 06, p. 1)"
+      },
+      {
+        "n": 24,
+        "q": "Which regular-expression operation has the least precedence?",
+        "o": [
+          "Union",
+          "Closure",
+          "Concatenation",
+          "Iteration"
+        ],
+        "key": "A",
+        "explanation": "Union has the least precedence. (Handout 05, p. 1)"
+      },
+      {
+        "n": 25,
+        "q": "Which is the formal 7-tuple for a Turing machine?",
+        "o": [
+          "(Q, Σ, δ, q0, F)",
+          "(V, T, P, S)",
+          "(Q, Σ, Γ, δ, q0, B, F)",
+          "(Q, Σ, Γ, δ, q0, z0, F)"
+        ],
+        "key": "C",
+        "explanation": "The Turing-machine tuple includes Q, Σ, Γ, δ, q0, B, and F. (Handout 08, p. 1)"
+      },
+      {
+        "n": 26,
+        "q": "What is the transition-function mapping for a DFA?",
+        "o": [
+          "Q × Σ → Q",
+          "Q × Σ → 2Q",
+          "Q × Γ → (Q × Γ × {L, R, H})",
+          "Q × (Σ ∪ {ε}) × Γ → (Q, Γ)"
+        ],
+        "key": "A",
+        "explanation": "A DFA transition maps Q × Σ to Q. (Handout 04, p. 1)"
+      },
+      {
+        "n": 27,
+        "q": "In a PDA instantaneous description (q, w, s), what does w mean?",
+        "o": [
+          "The set of stack symbols",
+          "The remaining, unconsumed input",
+          "The final-state set",
+          "The transition function"
+        ],
+        "key": "B",
+        "explanation": "w is the remaining input in the PDA ID. (Handout 07, p. 2)"
+      },
+      {
+        "n": 28,
+        "q": "What must be true for acceptance by empty stack?",
+        "o": [
+          "After all input is processed, the stack is empty",
+          "The PDA has pushed at least one symbol",
+          "The PDA has entered any state",
+          "The input contains no terminals"
+        ],
+        "key": "A",
+        "explanation": "Empty-stack acceptance requires an empty stack after the entire input is processed. (Handout 07, p. 2)"
+      },
+      {
+        "n": 29,
+        "q": "In the Turing-machine tuple from Handout 08, what does B represent?",
+        "o": [
+          "A stack-bottom marker",
+          "The input alphabet",
+          "A blank tape symbol",
+          "The set of final states"
+        ],
+        "key": "C",
+        "explanation": "B denotes the tape blank. (Handout 08, p. 1)"
+      },
+      {
+        "n": 30,
+        "q": "Which equation is given as Arden's Theorem in Handout 05?",
+        "o": [
+          "R = Q + RP = QP*",
+          "R + R = R*",
+          "(R*)* = RR",
+          "R(P + Q) = PR + QR"
+        ],
+        "key": "A",
+        "explanation": "This is the Arden's Theorem form printed in Handout 05. (Handout 05, p. 1)"
+      },
+      {
+        "n": 31,
+        "q": "Which Turing-machine assumption is listed in Handout 08?",
+        "o": [
+          "The instruction list must be finite",
+          "Every calculation must use an infinite number of steps",
+          "The machine cannot track the current step",
+          "No intermediate result can be calculated"
+        ],
+        "key": "A",
+        "explanation": "The instruction list must be finite. (Handout 08, p. 1)"
+      },
+      {
+        "n": 32,
+        "q": "What is the yield of a parse tree?",
+        "o": [
+          "The list of non-terminals on the right side",
+          "The sequence of states used by an automaton",
+          "The terminal string formed by concatenating the leaves from left to right",
+          "The first production applied at the root"
+        ],
+        "key": "C",
+        "explanation": "The yield is the terminal string made by joining leaves from the left. (Handout 06, p. 2)"
+      },
+      {
+        "n": 33,
+        "q": "In subset construction from an NFA to a DFA, when is a generated DFA state considered final?",
+        "o": [
+          "Whenever it contains the NFA's initial state",
+          "When the subset includes an NFA final state",
+          "Only when it contains every NFA state",
+          "It is never considered final"
+        ],
+        "key": "B",
+        "explanation": "A generated subset is final if it contains an NFA final state. (Handout 04, p. 3)"
+      },
+      {
+        "n": 34,
+        "q": "What language is described by (0 + 1)*01?",
+        "o": [
+          "Strings containing only 01",
+          "Strings with an odd number of 0s",
+          "Strings beginning with 01",
+          "Binary strings ending in 01"
+        ],
+        "key": "D",
+        "explanation": "Any binary prefix may precede the final 01. (Handout 05, p. 1)"
+      },
+      {
+        "n": 35,
+        "q": "For L = {0ⁿ1²ⁿ | n ≥ 1}, what does the PDA do to match the symbols?",
+        "o": [
+          "Push one marker for each 0, then pop one for every 1",
+          "Push one marker for each 1, then pop one for every 0",
+          "Push one marker for each 0, then pop it for every second 1",
+          "Push two markers for each 0, then pop both for each 1"
+        ],
+        "key": "C",
+        "explanation": "One stack marker per 0 is popped for every second 1. (Handout 07, p. 3)"
+      }
+    ]
+  }
+];
+
     const cyberFinalsExam = [
       {n:1,q:"This element of information security refers to the assurance that the systems responsible for delivering, storing, and processing information are accessible when required by authorized users.",o:["Integrity","Availability","Authenticity","Confidentiality"],key:"B",explanation:"Availability means authorized users can access information and systems when needed. (Handout 01, p. 1)"},
       {n:2,q:"This vulnerability behavior occurs when attackers encourage people to take immediate actions, tricking them into performing unintended tasks.",o:["Trust","Urgency","Scarcity","Intimidation"],key:"B",explanation:"Urgency pressures a target to act immediately, which can lead to unintended actions. (Handout 05, p. 3)"},
@@ -932,6 +2047,7 @@
       subjectId: null,
       period: null,
       handoutId: null,
+      examId: null,
       mode: null,
       attempt: null
     };
@@ -1000,6 +2116,7 @@
       state.subjectId = null;
       state.period = null;
       state.handoutId = null;
+      state.examId = null;
       state.attempt = null;
       showScreen("screen-dashboard");
     }
@@ -1024,17 +2141,27 @@
     function currentHandouts() {
       if (state.subjectId === "cyber" && state.period === "finals") return cyberFinalsHandouts;
       if (state.subjectId === "appdev" && state.period === "finals") return [...appdevFinalsHandouts, ...subjects.appdev.handouts, appdevFinalsHandout7];
+      if (state.subjectId === "automata" && state.period === "finals") return automataFinalsHandouts;
       const subject = currentSubject();
       return subject ? subject.handouts : [];
+    }
+
+    function selectedAutomataFinalExam() {
+      return automataFinalExams.find((exam) => exam.id === state.examId) || null;
     }
 
     function currentExam() {
       if (state.subjectId === "cyber" && state.period === "finals") return cyberFinalsExam;
       if (state.subjectId === "appdev" && state.period === "finals") return appdevFinalsExam;
+      if (state.subjectId === "automata" && state.period === "finals") {
+        const exam = selectedAutomataFinalExam();
+        return exam ? exam.questions : null;
+      }
       return exams[state.subjectId];
     }
 
     function currentTestKind() {
+      if (state.period === "finals" && state.subjectId === "automata") return "generated";
       if (state.period === "finals" && ["cyber", "appdev"].includes(state.subjectId)) return "actual";
       const subject = currentSubject();
       return subject ? subject.testKind : "actual";
@@ -1046,11 +2173,11 @@
       byId("subject-dashboard-eyebrow").textContent = "3rd Year · 1st Semester · " + period;
       byId("subject-dashboard-title").textContent = period + " subjects";
       byId("subject-dashboard-lead").textContent = state.period === "finals"
-        ? "Information Assurance and Security and Application Development and Emerging Technologies are available for Finals."
+        ? "Choose Information Assurance and Security, AppDev, or Theory of Automata for Finals handouts and practice."
         : "Choose a Prefinal subject to open its existing handouts and reviewer.";
       const grid = byId("subject-grid");
       grid.replaceChildren();
-      const periodSubjects = state.period === "finals" ? [subjects.cyber, subjects.appdev] : Object.values(subjects);
+      const periodSubjects = state.period === "finals" ? [subjects.cyber, subjects.appdev, subjects.automata] : Object.values(subjects);
       for (const subject of periodSubjects) {
         const card = make("button", "subject-card");
         card.type = "button";
@@ -1058,8 +2185,9 @@
         card.setAttribute("data-subject", subject.id);
         card.setAttribute("aria-label", "Open " + subject.name + " " + period + " subject");
         const name = make("span", "subject-name", subject.name);
-        const generatedPractice = period === "Prefinal" && subject.testKind === "generated";
-        const code = make("span", "subject-code", subject.code + " · " + period + (generatedPractice ? " · Generated practice" : ""));
+        const generatedPractice = (period === "Prefinal" && subject.testKind === "generated") || (period === "Finals" && subject.id === "automata");
+        const practiceLabel = period === "Finals" && subject.id === "automata" ? " · 2 generated practice exams" : (generatedPractice ? " · Generated practice" : "");
+        const code = make("span", "subject-code", subject.code + " · " + period + practiceLabel);
         const arrow = make("span", "card-arrow", "Open subject →");
         card.append(name, code, arrow);
         grid.appendChild(card);
@@ -1073,7 +2201,12 @@
       byId("subject-period-label").textContent = subject.name + " · " + currentPeriodLabel();
       byId("subject-description").textContent = state.subjectId === "appdev" && state.period === "finals"
         ? "Cumulative Finals review using AppDev Handouts 1–7 and the actual IT1814 Final Examination."
-        : subject.description;
+        : (state.subjectId === "automata" && state.period === "finals"
+          ? "Finals Handouts 07–08 with two generated practice exams: Finals full coverage and a cumulative Prelim-to-Finals review."
+          : subject.description);
+      byId("reviewer-mode-description").textContent = state.subjectId === "automata" && state.period === "finals"
+        ? "Choose one of two generated 35-item exams, then select Unshuffled or Shuffled practice."
+        : "35-question test with Unshuffled and Shuffled modes.";
     }
 
     function renderHandoutMenu() {
@@ -1137,17 +2270,60 @@
     function renderReviewerSetup() {
       const subject = currentSubject();
       if (!subject) throw new Error("Select a subject before opening the reviewer.");
+      const isAutomataFinals = state.subjectId === "automata" && state.period === "finals";
       const generated = currentTestKind() === "generated";
-      byId("reviewer-subject").textContent = subject.name + " · " + currentPeriodLabel() + (generated ? " · Generated practice test · Not an actual exam" : "");
+      byId("reviewer-subject").textContent = subject.name + " · " + currentPeriodLabel() + (generated ? " · Generated practice · Not an actual exam" : "");
+      const picker = byId("exam-picker");
+      const selected = byId("selected-exam");
+      const modes = byId("mode-options");
+      const title = byId("reviewer-setup-title");
+      picker.replaceChildren();
+
+      if (isAutomataFinals && !selectedAutomataFinalExam()) {
+        title.textContent = "Choose a practice exam";
+        byId("reviewer-setup-lead").textContent = "Both exams are generated from the Theory of Automata handouts. Choose Finals-only full coverage or the cumulative Prelim-to-Finals exam.";
+        picker.hidden = false;
+        selected.hidden = true;
+        modes.hidden = true;
+        for (const exam of automataFinalExams) {
+          const card = make("button", "subject-card");
+          card.type = "button";
+          card.setAttribute("data-action", "select-exam");
+          card.setAttribute("data-exam", exam.id);
+          card.setAttribute("aria-label", "Choose " + exam.title);
+          card.append(
+            make("span", "subject-name", exam.title),
+            make("span", "small-label", exam.description),
+            make("span", "subject-code", "35 items · 70 points · generated practice"),
+            make("span", "card-arrow", "Choose exam →")
+          );
+          picker.appendChild(card);
+        }
+        return;
+      }
+
+      picker.hidden = true;
+      modes.hidden = false;
+      title.textContent = "Choose test order";
       const setupLead = byId("reviewer-setup-lead");
       setupLead.textContent = generated
-        ? "Generated from the Prefinal handouts; this is not an actual exam. Unshuffled keeps the blueprint order, while Shuffled randomizes questions and choices."
+        ? (isAutomataFinals
+          ? "This is an original practice exam based on the selected handouts, not an actual test paper. Unshuffled keeps its authored order; Shuffled randomizes questions and choices."
+          : "Generated from the Prefinal handouts; this is not an actual exam. Unshuffled keeps the blueprint order, while Shuffled randomizes questions and choices.")
         : "Unshuffled keeps the exam order and original A-D choices. Shuffled randomizes questions and choices for practice.";
       byId("unshuffled-mode-description").textContent = generated
-        ? "Keeps the generated questions and choices in the blueprint order."
+        ? "Keeps the generated questions and choices in the authored order."
         : "Original question and choice order from the test image.";
+      if (isAutomataFinals) {
+        const exam = selectedAutomataFinalExam();
+        if (!exam) throw new Error("Choose an available Theory of Automata practice exam.");
+        selected.hidden = false;
+        byId("selected-exam-title").textContent = exam.title;
+        byId("selected-exam-description").textContent = exam.description;
+      } else {
+        selected.hidden = true;
+      }
     }
-
     function shuffle(items) {
       const result = items.slice();
       for (let i = result.length - 1; i > 0; i -= 1) {
@@ -1289,8 +2465,9 @@
         ? " · " + counts.total + " items · " + counts.graded + " scored · " + counts.ungraded + " unscored"
         : " · 35 items × 2 points";
       byId("test-subject").textContent = subject.name + " · " + period + (finals ? finalsLabel : " · Section A (35 items × 2 points)") + (generated ? " · Generated practice test · Not an actual exam" : "");
+      const selectedAutomataExam = state.subjectId === "automata" && finals ? selectedAutomataFinalExam() : null;
       byId("test-title").textContent = finals
-        ? (state.subjectId === "cyber" ? "IT2501 Final Examination" : "IT1814 Final Examination")
+        ? (state.subjectId === "cyber" ? "IT2501 Final Examination" : (state.subjectId === "appdev" ? "IT1814 Final Examination" : "IT2005 " + (selectedAutomataExam ? selectedAutomataExam.title : "Final Practice")))
         : subject.code + (generated ? " " + period + " Generated Practice" : " " + period + " Test");
       byId("test-mode-label").textContent = generated
         ? (state.mode === "shuffled" ? "Generated practice · question and choice order randomized" : "Generated practice · blueprint question and choice order")
@@ -1352,6 +2529,7 @@
           state.period = period;
           state.subjectId = null;
           state.handoutId = null;
+          state.examId = null;
           state.attempt = null;
           renderDashboard();
           navigate("screen-subject-dashboard");
@@ -1360,10 +2538,11 @@
         case "select-subject": {
           const id = actionElement.getAttribute("data-subject");
           if (!subjects[id]) throw new Error("The selected subject was not found.");
-          if (state.period === "finals" && !["cyber", "appdev"].includes(id)) throw new Error("That subject is not available for Finals.");
+          if (state.period === "finals" && !["cyber", "appdev", "automata"].includes(id)) throw new Error("That subject is not available for Finals.");
           if (!["prefinal", "finals"].includes(state.period)) throw new Error("Choose an exam period before opening a subject.");
           state.subjectId = id;
           state.handoutId = null;
+          state.examId = null;
           state.attempt = null;
           renderSubject();
           navigate("screen-subject");
@@ -1396,8 +2575,24 @@
           return;
         }
         case "open-reviewer":
+          if (state.subjectId === "automata" && state.period === "finals") state.examId = null;
           renderReviewerSetup();
           navigate("screen-reviewer-setup");
+          return;
+        case "select-exam": {
+          const id = actionElement.getAttribute("data-exam");
+          const exam = automataFinalExams.find((item) => item.id === id);
+          if (state.subjectId !== "automata" || state.period !== "finals" || !exam) throw new Error("Choose one of the available Theory of Automata practice exams.");
+          state.examId = id;
+          state.attempt = null;
+          renderReviewerSetup();
+          return;
+        }
+        case "change-exam":
+          if (state.subjectId !== "automata" || state.period !== "finals") throw new Error("Exam selection is only available for Theory of Automata Finals.");
+          state.examId = null;
+          state.attempt = null;
+          renderReviewerSetup();
           return;
         case "start-test":
           buildAttempt(actionElement.getAttribute("data-mode"));
@@ -1415,7 +2610,7 @@
     }
 
     try {
-      for (const id of ["nav-controls", "screen-dashboard", "screen-subject-dashboard", "subject-dashboard-eyebrow", "subject-dashboard-title", "subject-dashboard-lead", "screen-subject", "handout-menu-title", "subject-period-label", "handout-subject", "handout-period", "handout-count", "reviewer-subject", "reviewer-setup-lead", "test-subject", "test-title", "test-mode-label", "screen-handout-menu", "screen-handout", "screen-reviewer-setup", "screen-test", "subject-grid", "handout-grid", "handout-content", "question-list", "score-live", "answered-live", "test-progress", "progress-fill", "final-score"]) byId(id);
+      for (const id of ["nav-controls", "screen-dashboard", "screen-subject-dashboard", "subject-dashboard-eyebrow", "subject-dashboard-title", "subject-dashboard-lead", "screen-subject", "handout-menu-title", "subject-period-label", "handout-subject", "handout-period", "handout-count", "reviewer-subject", "reviewer-setup-lead", "test-subject", "test-title", "test-mode-label", "screen-handout-menu", "screen-handout", "screen-reviewer-setup", "screen-test", "subject-grid", "handout-grid", "handout-content", "question-list", "score-live", "answered-live", "test-progress", "progress-fill", "final-score", "reviewer-mode-description", "reviewer-setup-title", "exam-picker", "selected-exam", "selected-exam-title", "selected-exam-description", "mode-options"]) byId(id);
       showScreen("screen-dashboard");
       byId("app").addEventListener("click", (clickEvent) => {
         if (!(clickEvent.target instanceof Element)) return;
